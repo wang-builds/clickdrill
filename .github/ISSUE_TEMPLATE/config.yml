@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 练习文件打不开 · Open a lesson on mobile
+    url: https://wang-builds.github.io/clickdrill/#zh-join
+    about: 在浏览器选择已保存的点练 HTML 文件。 · Choose a saved ClickDrill HTML file.
+  - name: 培训与岗位 · Training or hiring
+    url: https://wang-builds.github.io/clickdrill/#zh-contact
+    about: 查看邮箱，私下沟通。 · Contact the author privately.

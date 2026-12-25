@@ -23,6 +23,7 @@ function excuse(e){
   CORRUPT:['图片无法读取，请重新导出。','Cannot decode the image. Re-export it.'],
   MASK:['遮挡区域无效。','Invalid redaction.'],
   PROJECT:['请打开由点练保存的 JSON 项目文件。','Select a ClickDrill project JSON file.'],
+  LESSON:['请选择点练导出的 HTML 练习文件。项目 JSON 请到首页「打开项目」。','Choose a ClickDrill HTML lesson. For JSON drafts, use Open project on the home page.'],
   LIMIT:['最多 24 步。图片编码合计上限 32 MiB，请分成几套练习。','Up to 24 steps and 32 MiB of encoded images. Split this course.']
  };
  return tx(...(errors[e.message]||['处理失败，请检查素材后重试。','Could not process this file. Check your input.']));
@@ -33,7 +34,8 @@ async function job(fn){
  document.querySelector('main').inert=true;document.querySelector('header').inert=true;
  try{await fn()}
  catch(e){
-  if(el('dialog').open&&el('answer'))el('answer').textContent=excuse(e);
+  if(mode==='learner')el('joinAnswer').textContent=excuse(e);
+  else if(el('dialog').open&&el('answer'))el('answer').textContent=excuse(e);
   else message(excuse(e));
  }
  finally{
@@ -43,7 +45,8 @@ async function job(fn){
 }
 function show(view,top=true){
  mode=view;
- for(const id of ['home','editor','try'])el(id).hidden=view!==id;
+ for(const id of ['home','editor','try','learner'])el(id).hidden=view!==id;
+ if(view!=='learner'){el('student').replaceChildren();el('joinStart').hidden=false;el('joinAnswer').textContent=''}
  if(view!=='try'){preview=null;el('live').replaceChildren()}
  if(view==='editor')renderEditor();
  if(top)window.scrollTo(0,0);
@@ -56,7 +59,7 @@ function translate(){
  el('prompt').placeholder=tx('例如，找到要更换奶类的饮品','e.g. Open the item to customize');
  el('hint').placeholder=tx('跟练时显示，挑战时可以主动查看。','Shown in Learn and on request in Challenge.');
  el('close').setAttribute('aria-label',tx('关闭','Close'));
- el('offline').hidden=location.protocol==='file:';
+ el('kit').hidden=el('offline').hidden=location.protocol==='file:';
  startPlayer(el('demo'),demos[lang]);
  if(mode==='editor')renderEditor();
  if(mode==='try')startPlayer(el('live'),preview);
@@ -76,7 +79,8 @@ el('help').onclick=()=>{
  ])node.append(tag('p','',msg));
 };
 el('lang').onclick=()=>{
- if(mode!=='editor'&&document.querySelector('#'+(mode==='home'?'demo':'live')+' .past, #'+(mode==='home'?'demo':'live')+' .finished')&&!confirm(tx('切换语言会重新开始练习。继续吗？','Switch language and restart practice?')))return;
+ if(mode==='learner'&&el('joinStart').hidden){message(tx('练习期间保留当前语言。返回后可切换。','Return home before switching language.'));return}
+ if(mode!=='editor'&&mode!=='learner'&&document.querySelector('#'+(mode==='home'?'demo':'live')+' .past, #'+(mode==='home'?'demo':'live')+' .finished')&&!confirm(tx('切换语言会重新开始练习。继续吗？','Switch language and restart practice?')))return;
  lang=lang==='zh'?'en':'zh';translate();
 };
 const allowed=()=>!dirty||confirm(tx('替换当前项目会丢失未保存内容。继续吗？','Replace this draft and lose unsaved changes?'));
@@ -260,14 +264,14 @@ function add(files){
 }
 el('images').onchange=e=>{const list=[...e.target.files];e.target.value='';add(list)};
 document.addEventListener('paste',e=>{
- if(el('dialog').open||mode==='try'||busy)return;
+ if(el('dialog').open||mode==='try'||mode==='learner'||busy)return;
  const files=[...(e.clipboardData?.files||[])];
  if(files.length){e.preventDefault();add(files)}
 });
 for(const type of ['dragover','drop'])document.addEventListener(type,e=>{
  if(![...e.dataTransfer.types].includes('Files'))return;
  e.preventDefault();
- if(el('dialog').open||mode==='try'||busy)return;
+ if(el('dialog').open||mode==='try'||mode==='learner'||busy)return;
  if(type==='dragover'){document.querySelector('main').classList.add('drag');return}
  document.querySelector('main').classList.remove('drag');
  const list=[...e.dataTransfer.files];
@@ -348,37 +352,98 @@ function exportPane(){
  const json=action(tx('保存可编辑项目 · JSON','Save editable project · JSON'),()=>generate(false));
  json.id='jsonFile';
  const checkReady=()=>!!project.title.trim()&&project.steps.every(s=>s.prompt.trim()&&s.target);
- box.append(note,privacy,initial,html,json,answer);
+ const phone=action(tx('复制手机打开说明','Copy phone instructions'),()=>copyText(phone,phoneInstructions(),tx('手动复制说明','Copy these instructions')));
+ phone.id='phoneInstructions';
+ box.append(note,privacy,initial,html,json,phone,answer);
  if(!checkReady())answer.textContent=tx('草稿也能保存为项目。导出练习前需补全名称、任务及位置。','You can save a draft. Complete the title, tasks and targets for HTML export.');
 }
 el('deliver').onclick=el('export').onclick=exportPane;
+// Keep editable projects and learner attachments separate. Extract a single
+// serialized payload from our version-1 viewer. Never interpret file markup.
+async function parseCourse(file, learner){
+ const bad=learner?'LESSON':'PROJECT';
+ if(file.size>maxTotal+300000)throw Error('LIMIT');
+ let input;
+ try{
+  let text=await file.text();
+  if(learner){
+   const marker='<script type="application/json" id="content">';
+   const start=text.indexOf(marker);
+   if(start<0||text.indexOf(marker,start+marker.length)!==-1)throw Error(bad);
+   const end=text.indexOf('<',start+marker.length);
+   if(end<0||!text.startsWith('</'+'script>',end))throw Error(bad);
+   text=text.slice(start+marker.length,end);
+  }
+  input=JSON.parse(text);
+ }catch{throw Error(bad)}
+ const str=(s,n)=>typeof s==='string'&&s.length<=n;
+ if(input?.version!==1||!str(input.title,90)||!Array.isArray(input.steps)||input.steps.length<1||input.steps.length>maxCount)throw Error(bad);
+ if(typeof input.lessonId!=='string'||!/^[a-f0-9]{24}$/.test(input.lessonId))throw Error(bad);
+ const next={title:input.title,lessonId:input.lessonId,steps:[]};
+ if(learner){
+  if(!input.title.trim())throw Error(bad);
+  next.mode=input.mode==='test'?'test':'guide';
+ }
+ let size=0;
+ for(const s of input.steps){
+  if(!str(s?.prompt,200)||!str(s?.hint,250)||typeof s?.image!=='string')throw Error(bad);
+  let target=null;
+  if(s.target!==null){
+   const t=s.target;
+   if(!t||!DrillCore.hit(t,t.x,t.y))throw Error(bad);
+   target={x:t.x,y:t.y,w:t.w,h:t.h};
+  }
+  if(learner&&(!target||!s.prompt.trim()))throw Error(bad);
+  const {image}=await DrillPictures.restore(s.image);
+  size+=image.length;if(size>maxTotal)throw Error('LIMIT');
+  next.steps.push(makeStep(image,s.prompt,s.hint,target));
+ }
+ return next;
+}
 async function loadProject(file){
  if(!allowed())return;
  job(async()=>{
-  if(file.size>maxTotal+100000)throw Error('LIMIT');
-  let input;
-  try{input=JSON.parse(await file.text())}catch{throw Error('PROJECT')}
-  const str=(s,n)=>typeof s==='string'&&s.length<=n;
-  if(input?.version!==1||!str(input.title,90)||!Array.isArray(input.steps)||input.steps.length<1||input.steps.length>maxCount)throw Error('PROJECT');
-  if(!/^[a-f0-9]{24}$/.test(input.lessonId)||typeof input.lessonId!=='string')throw Error('PROJECT');
-  const next={title:input.title,lessonId:input.lessonId,steps:[]};
-  let size=0;
-  for(const s of input.steps){
-   if(!str(s?.prompt,200)||!str(s?.hint,250)||typeof s?.image!=='string')throw Error('PROJECT');
-   let target=null;
-   if(s.target!==null){
-    const t=s.target;
-    if(!t||!DrillCore.hit(t,t.x,t.y))throw Error('PROJECT');
-    target={x:t.x,y:t.y,w:t.w,h:t.h};
-   }
-   const {image}=await DrillPictures.restore(s.image);
-   size+=image.length;if(size>maxTotal)throw Error('LIMIT');
-   next.steps.push(makeStep(image,s.prompt,s.hint,target));
-  }
-  project=next;dirty=false;slot=0;tool='draw';show('editor');
+  project=await parseCourse(file,false);
+  dirty=false;slot=0;tool='draw';show('editor');
   message(tx('项目已打开。已导出的遮挡不可撤销。','Project opened. Saved redactions are permanent.'));
  });
 }
+const publicURL=route=>'https://wang-builds.github.io/clickdrill/#'+lang+route;
+function phoneInstructions(){
+ return tx('请先保存随附的点练 HTML 练习，在浏览器打开下方入口，选中刚保存的文件。完成独立挑战后可以把回条码发给我。链接本身不包含课件。','Save the attached ClickDrill HTML lesson. Open this link in your browser and choose the saved file. You can send me the return code after Challenge. The link alone does not contain the lesson.')+'\n'+publicURL('-join');
+}
+el('shareDemo').onclick=()=>copyText(el('shareDemo'),publicURL('-test'),tx('手动复制示例链接','Copy the demo URL'));
+el('join').onclick=()=>show('learner');
+el('chooseLesson').onclick=()=>el('lessonFile').click();
+function practice(lesson){
+ el('joinStart').hidden=true;
+ startPlayer(el('student'),lesson,lesson.mode||'guide');
+ window.scrollTo(0,0);
+}
+el('lessonFile').onchange=e=>{
+ const f=e.target.files[0];e.target.value='';
+ if(!f)return;
+ el('joinAnswer').textContent=tx('正在本机读取…','Reading locally…');
+ job(async()=>{const lesson=await parseCourse(f,true);practice(lesson)});
+};
+el('joinDemo').onclick=()=>practice(demos[lang]);
+el('exitLesson').onclick=()=>{
+ if(el('student').querySelector('.past,.finished,.miss')&&!confirm(tx('退出会清空本次练习记录。确定返回吗？','Leave and clear this attempt?')))return;
+ show('home');
+};
+el('contact').onclick=()=>{
+ const box=openDialog(tx('和贺洋聊培训或岗位','Talk to Yang He'));
+ const address='a3152557994@gmail.com';
+ const email=tag('a','mailAddress',address);
+ email.href='mailto:'+address+'?subject=ClickDrill';
+ const copy=action(tx('复制邮箱','Copy email'),()=>copyText(copy,address,tx('手动复制邮箱','Copy email address')));
+ const brief=tag('p','',tx('想给团队做一套练习？告诉我新人要学会什么、常在哪一步出错、用什么设备。我会先和你确认范围和费用。招聘方可以直接发岗位链接。','For a training pilot, tell me the task, where people get stuck and their devices. We can agree on scope and fees first. For a role, a job link is enough.'));
+ const privacy=tag('p','caption',tx('初次联系不用发内部截图、账号或学员回条。','No internal screenshots, accounts or learner returns are needed.'));
+ const draft=tag('a','btn primary messageLink',tx('打开邮件草稿','Open email draft'));
+ draft.href=email.href+'&body='+encodeURIComponent(tx('想练的操作：\n最容易出错的一步：\n使用设备：','Task to practice:\nMost difficult step:\nDevices:'));
+ box.append(brief,privacy,email,copy,draft);
+};
+
 el('doc').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)loadProject(f)};
 el('new').onclick=()=>{
  if(!allowed())return;
@@ -386,25 +451,72 @@ el('new').onclick=()=>{
 };
 
 
-// A batch is processed in memory. Importing another batch replaces the first.
-let course=null;
+// Only keep validated, matching answers while the review dialog is open.
+let course=null,acceptedBatch=[];
 function reviewClass(lesson,sample){
- course=lesson;
+ course=lesson;acceptedBatch=[];
  const body=openDialog(tx('班级复盘','Group review'));
  body.append(tag('p','',lesson.title+' · '+tx('练习版本 ','Lesson ')+lesson.lessonId.slice(-8)));
- body.append(tag('p','',tx('选择同版本的挑战回条。回条按练习轮次去重，人数未知。每次选择会替换上一批。','Choose matching challenge returns. One entry per attempt, not per person. Each import replaces the batch.')));
+ body.append(tag('p','',tx('可分批添加回条文件或粘贴回条码。按挑战轮次去重，不代表人数。关窗前请保存汇总。','Add files or paste codes in batches. Counts are attempts, not people. Save the summary before closing.')));
  const inputs=tag('div','row returnActions');
  inputs.append(action(tx('选择回条文件','Choose returns'),()=>el('returns').click(),'primary'));
- if(sample)inputs.append(action(tx('用模拟回条演示','Simulate returns'),()=>illustrate(lesson)));
- const out=tag('div');out.id='totals';out.setAttribute('aria-live','polite');body.append(inputs,out);
+ const box=tag('div','codeEntry');
+ box.hidden=true;
+ const toggle=action(tx('粘贴回条码','Paste codes'),()=>{
+  box.hidden=!box.hidden;
+  if(!box.hidden)field.focus();
+ });
+ toggle.id='pasteCodes';inputs.append(toggle);
+ const field=tag('textarea');
+ field.id='codes';field.maxLength=61000;field.rows=3;field.spellcheck=false;
+ field.placeholder=tx('每行一个 CD1/ 开头的回条码','One return code per line, starting with CD1/');
+ field.setAttribute('aria-label',field.placeholder);
+ const add=action(tx('加入汇总','Add to review'),()=>{
+  const rows=field.value.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);
+  if(!rows.length){field.focus();return}
+  if(rows.length>200){tooMany();return}
+  if(addBatch(lesson,rows.map(DrillReturns.fromCode))){
+   field.value='';box.hidden=true;
+  }
+ },'primary');
+ add.id='addCodes';box.append(field,add);
+ if(sample)inputs.append(action(tx('用模拟回条演示','Simulate returns'),()=>{
+  if(acceptedBatch.length&&!confirm(tx('清空本次汇总，换回模拟数据？','Clear this review and switch to sample data?')))return;
+  acceptedBatch=[];field.value='';box.hidden=true;illustrate(lesson);
+ }));
+ const clear=action(tx('清空本次汇总','Clear batch'),()=>{
+  if(!confirm(tx('清空已计入的回条？原文件不变。','Clear all counted returns? Files will be unchanged.')))return;
+  acceptedBatch=[];field.value='';out.replaceChildren();clear.hidden=true;
+ });
+ clear.hidden=true;clear.id='clearBatch';inputs.append(clear);
+ const out=tag('div');out.id='totals';out.setAttribute('aria-live','polite');body.append(inputs,box,out);
  if(sample)illustrate(lesson);
 }
+function tooMany(){
+ const note=tag('p','caption',tx('每次最多选择 200 份，汇总最多计入 200 份。已有回条和勾选状态未改动。','Choose up to 200 at once and count up to 200. Earlier returns and selections are unchanged.'));
+ el('totals').querySelector('.limitNote')?.remove();note.classList.add('limitNote');
+ el('totals').prepend(note);
+}
+function addBatch(lesson,values){
+ const combined=acceptedBatch.concat(values);
+ const stats=DrillReturns.aggregate(lesson.lessonId,lesson.steps.length,combined);
+ if(stats.accepted>200){tooMany();return false}
+ const unique=new Map();
+ for(const r of combined){
+  if(DrillReturns.aggregate(lesson.lessonId,lesson.steps.length,[r]).accepted&&!unique.has(r.attemptId.toLowerCase()))unique.set(r.attemptId.toLowerCase(),r);
+ }
+ acceptedBatch=Array.from(unique.values());
+ el('clearBatch').hidden=!acceptedBatch.length;
+ renderGroup(lesson,combined,false);
+ return stats.invalid===0&&stats.other===0;
+}
+
 el('collect').onclick=()=>{
  if(!check())return;
  job(async()=>reviewClass(await clean(),false));
 };
 el('rollup').onclick=()=>reviewClass(demos[lang],true);
-el('dialog').addEventListener('close',()=>{course=null;el('dialogBody').replaceChildren()});
+el('dialog').addEventListener('close',()=>{course=null;acceptedBatch=[];el('dialogBody').replaceChildren()});
 function illustrate(lesson){
  // Six deliberately varied fictional practice attempts, never mixed with imported returns.
  const sample=[[0,1,0],[0,-1,0],[0,0,0],[0,3,0],[0,0,0],[0,1,1]];
@@ -416,13 +528,13 @@ el('returns').onchange=async e=>{
  const files=[...e.target.files],chosen=course;
  e.target.value='';
  if(!files.length||!chosen)return;
- if(files.length>200){el('totals').textContent=tx('每批最多 200 份。','Up to 200 returns per batch.');return}
+ if(files.length>200){tooMany();return}
  await job(async()=>{
   const values=await Promise.all(files.map(async file=>{
    if(file.size>8192)return null;
    try{return JSON.parse(await file.text())}catch{return null}
   }));
-  if(chosen===course&&el('totals'))renderGroup(chosen,values,false);
+  if(chosen===course&&el('totals'))addBatch(chosen,values);
  });
 };
 function renderGroup(lesson,values,isSample){
@@ -431,7 +543,7 @@ function renderGroup(lesson,values,isSample){
  const headline=(isSample?tx('模拟数据 · ','Simulated · '):'')+tx('计入 '+accepted+' 份回条',accepted+' returns counted');
  const info=tx('跳过重复 '+duplicate+' · 其他版本 '+other+' · 无效 '+invalid,'Skipped: '+duplicate+' duplicates, '+other+' other versions, '+invalid+' invalid');
  root.replaceChildren(tag('h3','',headline),tag('p','caption',info));
- if(!accepted)return;
+ if(!accepted){root.append(tag('p','caption',tx('请核对练习版本。录入真实回条后不会再计入演示数据。','Check the lesson version. Imported returns replace simulated data.')));return}
  const lines=[lesson.title,headline,info,tx('按独立挑战轮次统计。','Counts by challenge attempt.')];
  root.append(tag('p','caption',tx('勾选要重讲的步骤。进度条表示首次点对且没看提示的比例。','Select steps to revisit. Bars show first try without hints.')));
  const list=tag('div','classSteps');
@@ -450,7 +562,9 @@ function renderGroup(lesson,values,isSample){
  const downloadSubset=asProject=>{
   const picked=lesson.steps.filter((s,i)=>list.children[i].querySelector('input').checked);
   if(!picked.length){foot.textContent=tx('请至少选一步。','Choose at least one step.');return}
-  const subset={version:1,title:lesson.title+tx(' · 补练',' · Refresher'),lessonId:refresherId,steps:picked,lang,mode:'guide'};
+  const suffix=tx(' · 补练',' · Refresher');
+  const name=lesson.title.slice(0,90-suffix.length).replace(/[\uD800-\uDBFF]$/,'')+suffix;
+  const subset={version:1,title:name,lessonId:refresherId,steps:picked,lang,mode:'guide'};
   if(asProject)saveFile('ClickDrill-refresher.json',JSON.stringify(subset),'application/json');
   else saveFile('ClickDrill-refresher.html',playerFile(subset),'text/html;charset=utf-8');
  };
@@ -466,3 +580,5 @@ function renderGroup(lesson,values,isSample){
 
 if(location.hash.endsWith('-review'))reviewClass(demos[lang],true);
 if(location.hash.endsWith('-test'))startPlayer(el('demo'),demos[lang],'test');
+if(location.hash.endsWith('-join'))show('learner');
+if(location.hash.endsWith('-contact'))el('contact').click();

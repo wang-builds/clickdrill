@@ -6,6 +6,7 @@
   <div class="heroActions row">
    <button type="button" id="create" class="primary"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/></svg><span data-zh="用我的截图制作" data-en="Create a drill"></span></button>
    <button id="load" class="quiet" data-zh="打开项目" data-en="Open project"></button>
+   <button id="join" class="quiet" data-zh="参加练习" data-en="Join"></button>
   </div>
  </div>
  <div id="demo"></div>
@@ -13,6 +14,26 @@
   <span data-zh="虚构订单 · 直接点图试练，或切到「独立挑战」隐藏答案。" data-en="Fictional order · Click the image to practice, or switch to Challenge to hide targets."></span>
   <div class="row"><button id="rollup" data-zh="试试班级复盘" data-en="Group review"></button><button id="editDemo" data-zh="编辑示例" data-en="Edit demo"></button><button id="saveDemo" data-zh="下载示例练习 ↓" data-en="Get demo file ↓"></button></div>
  </div>
+ <div class="shareRow row"><span data-zh="想让同事也试一下？只分享公开示例，不含你的文件或成绩。" data-en="Invite a teammate to try the public demo. Your files and results stay here."></span>
+  <button id="shareDemo" class="quiet" data-zh="复制挑战链接" data-en="Copy challenge link"></button>
+ </div>
+</section>
+<section id="learner" hidden>
+ <div class="bar editorHead">
+  <button id="exitLesson" data-zh="← 返回点练" data-en="← Home"></button>
+  <span data-zh="学员练习 · 文件留在本机" data-en="Practice · Local files only"></span>
+ </div>
+ <div id="joinStart">
+  <div class="joinPanel">
+   <div class="joinIcon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h10l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM18 3v8h7M12 19l3 3 6-6"/></svg></div>
+   <h1 data-zh="打开老师发来的练习" data-en="Open your practice file"></h1>
+   <p data-zh="先把收到的 HTML 练习保存到设备，再从这里选择文件。点练只读取题目和截图数据，不运行附件里的脚本。" data-en="Save the HTML lesson to your device, then select it here. Only lesson data is read. Scripts from the attachment are never run."></p>
+   <button class="primary" id="chooseLesson" data-zh="选择练习文件" data-en="Choose lesson file"></button>
+   <p id="joinAnswer" role="alert"></p>
+   <button id="joinDemo" data-zh="没有文件？先试试咖啡店练习 →" data-en="No file? Try a café order →"></button>
+  </div>
+ </div>
+ <div id="student"></div>
 </section>
 <section id="editor" hidden>
  <div class="bar editorHead">
@@ -62,9 +83,10 @@
  <div id="live"></div>
 </section>
 <footer class="mainfoot">
- <div class="row"><span data-zh="截图在本机处理" data-en="Local processing"></span><a href="./index.html" download="ClickDrill.html" id="offline" data-zh="保存离线工具" data-en="Save offline tool"></a></div>
- <div class="row"><a href="https://github.com/wang-builds/clickdrill/issues" target="_blank" rel="noopener noreferrer" data-zh="反馈问题" data-en="Feedback"></a><a href="mailto:a3152557994@gmail.com?subject=ClickDrill" data-zh="找贺洋做培训案例" data-en="Work with Yang He"></a></div>
+ <div class="row"><span data-zh="截图在本机处理" data-en="Local processing"></span><a href="./index.html" download="ClickDrill.html" id="offline" data-zh="保存离线工具" data-en="Save offline tool"></a><a id="kit" href="./ClickDrill-1.0.zip" download data-zh="整套下载 ZIP" data-en="Offline kit ZIP"></a></div>
+ <div class="row"><a href="https://github.com/wang-builds/clickdrill/issues/new/choose" target="_blank" rel="noopener noreferrer" data-zh="反馈问题" data-en="Feedback"></a><button id="contact" data-zh="找贺洋做培训案例" data-en="Work with Yang He"></button></div>
 </footer>
+<input id="lessonFile" type="file" accept=".html,.htm,text/html" hidden>
 <input id="images" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
 <input id="returns" type="file" accept=".json,application/json" multiple hidden>
 <input id="doc" type="file" accept=".json,application/json" hidden>

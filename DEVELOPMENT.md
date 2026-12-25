@@ -11,7 +11,7 @@ python3 -IB build.py
 git diff --exit-code -- docs
 ```
 
-Open `docs/index.html` directly in a browser. `docs/coffee-zh.html` and `docs/coffee-en.html` are ready-to-use learner pages. The authoring tool embeds a separate, smaller player template. Only the selected course and its redacted images are serialized into learner exports.
+Open `docs/index.html` directly in a browser. `docs/coffee-zh.html` and `docs/coffee-en.html` are ready-to-use learner pages. The build also packages the editor, both learners and src/START.txt in docs/ClickDrill-1.0.zip. The authoring tool embeds a separate, smaller player template. Only the selected course and its redacted images are serialized into learner exports.
 
 ## Check behavior
 
@@ -38,6 +38,12 @@ The browser test clicks fixed positions chosen from the order screen, rather tha
 3. Import both copies in the matching project. Expect one attempt and one duplicate. Edit a task to create a new version. The old return must be excluded.
 4. Download a one-step refresher and its matching project without changing the selection between downloads. Complete the refresher, then check its return against that project.
 5. Test a tall screenshot with zoom and pan. Review small controls and masked edges before distributing. A larger crop or an extra step can make a dense screenshot easier to use.
+
+## Mobile handoff
+
+Choose **Join** and select a saved version-1 HTML lesson. Verify that the independent start mode and redacted pixels match the original. The importer extracts the JSON payload as text and draws validated raster data. It does not inject a DOM or run attachment scripts. Project drafts and the editor itself must be rejected.
+
+Complete one challenge and try returning both its file and its code. Count only one attempt. A second challenge should add an attempt. Paste one code per line. No clipboard reads or automatic submission occur. Codes are plain text without authentication. The batch exists only while the dialog is open.
 
 ## Data boundaries
 

@@ -1,6 +1,7 @@
 """Create the offline authoring tool, the standalone player and the public demos."""
 import base64
 import json
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
@@ -50,3 +51,12 @@ page = render('app',nav,read('desk.html'),safe({'demos':demos,'reader':reader}),
               read('pictures.js')+'\n;\n'+read('app.js'),meta)
 (out / "index.html").write_text(page,encoding="utf-8")
 print(f"Standalone editor: {len(page.encode())} bytes")
+
+# Pack only generated pages and the quick start. Never include private project data.
+with ZipFile(out / 'ClickDrill-1.0.zip', 'w') as bundle:
+    for name, path in [('START.txt', src / 'START.txt'), ('ClickDrill.html', out / 'index.html'),
+                       ('coffee-zh.html', out / 'coffee-zh.html'), ('coffee-en.html', out / 'coffee-en.html')]:
+        entry = ZipInfo(name, (2026, 12, 25, 0, 0, 0))
+        entry.create_system = 3
+        entry.external_attr = 0o100644 << 16
+        bundle.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)

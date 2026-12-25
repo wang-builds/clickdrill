@@ -24,6 +24,24 @@ function saveFile(name,content,type){
  link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
+// Copy only on request. Always offer a manual selection on blocked clipboards.
+async function copyText(btn,value,description){
+ const prev=btn.textContent;
+ if(btn.disabled)return;
+ document.querySelectorAll('.manualCopy').forEach(item=>item.remove());
+ btn.disabled=true;
+ try{
+  await navigator.clipboard.writeText(value);
+  btn.textContent=tx('已复制 ✓','Copied ✓');
+  setTimeout(()=>{btn.textContent=prev;btn.disabled=false},1800);
+ }catch{
+  btn.disabled=false;
+  const field=tag('textarea','manualCopy');
+  field.value=value;field.readOnly=true;field.rows=3;
+  field.setAttribute('aria-label',description);
+  btn.after(field);field.focus();field.select();field.setSelectionRange(0,value.length);
+ }
+}
 function labels(){
  document.documentElement.lang=tx('zh-CN','en');
  document.querySelectorAll('[data-zh]').forEach(item=>{item.textContent=item.dataset[lang]});
@@ -153,8 +171,14 @@ function startPlayer(container,lesson,initial='guide'){
   if(baseline)controls.append(action(tx('下载挑战回条','Save challenge return'),()=>{
    saveFile('ClickDrill-return-'+baseline.slip.attemptId.slice(-8)+'.json',JSON.stringify(baseline.slip),'application/json');
   }));
+  if(baseline){
+   const code=DrillReturns.toCode(baseline.slip);
+   const copy=action(tx('复制回条码','Copy return code'),()=>copyText(copy,code,tx('请手动复制回条码','Select and copy this return code')));
+   copy.dataset.copyReturn='';
+   controls.append(copy);
+  }
   section.append(heading,intro,controls);
-  if(baseline)section.append(tag('p','caption slipText',tx('回条只含版本和本轮的随机编号、各步误点次数与提示使用情况。重练不改原回条。可自行交给讲师。','Optional return for your trainer. Only random lesson and attempt IDs, miss counts and hint use. Retries keep the original return.')));
+  if(baseline)section.append(tag('p','caption slipText',tx('用手机可把回条码复制给讲师。它与文件相同，只含练习版本、本轮随机编号、各步误点次数和提示使用情况。重练不改原回条。','Send the code or file to your trainer if you wish. Both contain just lesson and attempt IDs, miss counts and hint use. Retries keep the original return.')));
   const review=tag('div','review'),picks=tag('div','picks'),right=tag('div','reveal');
   const draw=(result,i)=>{
    for(const [n,b] of [...picks.children].entries())b.setAttribute('aria-pressed',String(i===n));

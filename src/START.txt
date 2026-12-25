@@ -1,0 +1,33 @@
+ClickDrill 点练 1.0 · 先解压，再用浏览器打开。无需安装。
+English instructions follow below.
+
+只想练一次
+打开 coffee-zh.html。选中拿铁，换成燕麦奶，核对整单从 72 元变成 75 元。试试故意选错一次。结束后点击「开始独立挑战」，再试一次。订单为虚构示例。
+
+给同事做练习
+打开 ClickDrill.html，点「编辑示例」熟悉流程，或用自己的截图新建练习。每步写一句任务、标一个正确位置。用「遮挡隐私」覆盖敏感内容，逐张检查。没有自动保存。用「导出与保存」下载练习 HTML 和项目 JSON。把练习 HTML 发给学员，项目 JSON 留给自己。
+
+手机打不开附件
+先保存练习文件。用浏览器打开下面这个入口，选刚保存的 HTML。入口链接本身没有课件。点练只读取文件中的练习数据，不运行附件脚本。
+https://wang-builds.github.io/clickdrill/#zh-join
+没有网络时，用浏览器打开包里的 ClickDrill.html，再点「参加练习」。
+
+交回和汇总
+学员做完独立挑战后，可以自行选择发送回条文件或回条码。讲师打开对应版本的项目，点「汇总回条」。可分批导入文件或每行粘贴一个码。重复交回同一轮只计一次。内容只保留到关闭复盘窗口，关窗前请下载汇总。修改项目会切换版本。统计的是挑战轮次，不是实名人数。
+要复盘内置示例，用「试试班级复盘」导入真实回条后，模拟回条将被替换。
+
+ClickDrill 1.0 · Extract the ZIP first. Open the HTML files in a browser.
+
+Try coffee-en.html. Choose the latte, swap the milk for oat milk and check that ¥72 becomes ¥75. Miss once on purpose. Then try Challenge without guidance. The order is fictional.
+
+Create a drill in ClickDrill.html. Add one screenshot, one task and one target per step. Cover sensitive areas and check every image. Save both the learner HTML and the matching editable project JSON before closing. Share only the learner file.
+
+If the chat viewer will not open a lesson, save the HTML file and select it in the browser at
+https://wang-builds.github.io/clickdrill/#en-join
+The link alone has no lesson. Offline, open ClickDrill.html and choose Join.
+
+After Challenge the learner can share a return file or code. Open the matching project, choose Returns and import files or paste one code per line. Attempts count once per session. Save the summary before closing the review. Editing the lesson changes its version. For the built-in demo choose Group review. Imported returns replace the simulated sample.
+
+For feedback or a training pilot · 培训合作和问题反馈
+a3152557994@gmail.com
+Please keep real screenshots, credentials and learner results private. 不用发真实截图、登录信息或学员记录。

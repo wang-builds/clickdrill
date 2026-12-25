@@ -78,7 +78,27 @@ const DrillReturns = (() => {
     }
     return summary;
   }
-  return Object.freeze({id, create, aggregate});
+  // A plain text representation of the same return, suitable for a chat.
+  // It contains neither an answer key nor a link, and requires no lookup.
+  function toCode(value) {
+    if (!validRecord(value)) throw new TypeError('Invalid return');
+    const marks = value.answers.map(a => String(a.misses) + (a.hinted ? 'h' : ''));
+    return ['CD1', value.lessonId, value.attemptId, marks.join('.')].join('/');
+  }
+
+  function fromCode(line) {
+    if (typeof line !== 'string' || line.length > 300) return null;
+    const parts = line.trim().split('/');
+    if (parts.length !== 4 || parts[0] !== 'CD1') return null;
+    const [,lessonId,attemptId,body] = parts;
+    const answers = body.split('.').map(part => {
+      if (!/^(0|[1-9]\d{0,6})h?$/.test(part)) return null;
+      return {misses: parseInt(part, 10), hinted: part.endsWith('h')};
+    });
+    const record = {schema, lessonId, attemptId, answers};
+    return validRecord(record) ? record : null;
+  }
+  return Object.freeze({id, create, aggregate, toCode, fromCode});
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = DrillReturns;

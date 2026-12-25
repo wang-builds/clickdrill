@@ -135,3 +135,4 @@ button.darkbtn:hover:not(:disabled){background:#ffffff26}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .slipText{margin:-8px 0 18px;font-size:13px}
+.manualCopy{flex-basis:100%;font:14px/1.55 ui-monospace,monospace;width:100%;padding:10px;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;color:var(--ink)}

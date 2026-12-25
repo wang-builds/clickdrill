@@ -96,3 +96,15 @@ for (const count of [1,24]) {
   assert.equal(result.steps[count - 1].misses, 1000000);
 }
 console.log('ok - range boundaries and empty groups');
+
+const {toCode,fromCode} = require('../src/returns.js');
+const example = {schema:'clickdrill-return-1',lessonId:lesson,attemptId:id(),answers:[good,{misses:1000000,hinted:true}]};
+const code = toCode(example);
+assert.deepEqual(fromCode(code),example);
+assert.deepEqual(fromCode('  '+code+' '),example);
+assert.equal(aggregate(lesson,2,[example,fromCode(code)]).duplicate,1);
+assert.deepEqual(fromCode(toCode({...example,answers:Array(24).fill(good)})).answers,Array(24).fill(good));
+for(const v of [code+'/',code+'.',code+'h',code+'.1e4','',null,code.replace('CD1','CD2'),code.replace('1000000','1000001'),code+'.0'.repeat(23),'x'.repeat(450)]){
+  assert.equal(fromCode(v),null);
+}
+console.log('ok - copied return matches the file, duplicates and malformed codes rejected');
