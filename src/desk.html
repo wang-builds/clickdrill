@@ -1,0 +1,72 @@
+<section id="home">
+ <div class="hero">
+  <div><h1 data-zh="把截图变成上手练习" data-en="Turn screenshots into practice."></h1>
+   <p data-zh="框出正确位置，发给同事一个离线网页。练完就能看哪里点错了。" data-en="Mark what to click. Send one offline file. See where learners went wrong."></p>
+  </div>
+  <div class="heroActions row">
+   <button type="button" id="create" class="primary"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/></svg><span data-zh="用我的截图制作" data-en="Create a drill"></span></button>
+   <button id="load" class="quiet" data-zh="打开项目" data-en="Open project"></button>
+  </div>
+ </div>
+ <div id="demo"></div>
+ <div class="row sampleTools">
+  <span data-zh="虚构订单 · 直接点图试练，或切到「独立挑战」隐藏答案。" data-en="Fictional order · Click the image to practice, or switch to Challenge to hide targets."></span>
+  <div class="row"><button id="rollup" data-zh="试试班级复盘" data-en="Group review"></button><button id="editDemo" data-zh="编辑示例" data-en="Edit demo"></button><button id="saveDemo" data-zh="下载示例练习 ↓" data-en="Get demo file ↓"></button></div>
+ </div>
+</section>
+<section id="editor" hidden>
+ <div class="bar editorHead">
+  <button id="back" data-zh="← 示例" data-en="← Demo"></button>
+  <input id="title" maxlength="90" autocomplete="off" aria-label="Title" placeholder="练习名称">
+  <div class="row">
+   <button id="collect" data-zh="汇总回条" data-en="Returns"></button><button class="quiet" id="preview" data-zh="试练" data-en="Preview"></button>
+   <button class="primary" id="export" data-zh="导出与保存 ↓" data-en="Export & save ↓"></button>
+  </div>
+ </div>
+ <div class="row editbar">
+  <div class="row stepbar"><button id="new" data-zh="新建" data-en="New"></button><button id="append" class="quiet" data-zh="＋ 添加截图" data-en="+ Add images"></button><span id="stepCount"></span></div>
+  <div class="row">
+   <button id="moveL" data-zh="前移" data-en="Earlier"></button><button id="moveR" data-zh="后移" data-en="Later"></button>
+   <button id="copy" data-zh="复制" data-en="Duplicate"></button><button id="remove" data-zh="删除" data-en="Delete"></button>
+  </div>
+ </div>
+ <div id="steps"></div>
+ <div id="studio">
+  <div class="work">
+   <div class="row toolbar">
+    <div class="switch"><button id="draw" data-zh="正确位置" data-en="Target"></button><button id="hide" data-zh="遮挡隐私" data-en="Redact"></button></div>
+    <div class="row"><button id="pan" hidden data-zh="平移" data-en="Pan"></button><button id="revert" data-zh="撤销标记" data-en="Undo mark"></button><button id="expand" data-zh="放大" data-en="Zoom"></button></div>
+   </div>
+   <div id="pad"></div>
+   <div class="workHelp" id="workHelp"></div>
+  </div>
+  <section class="fields">
+   <h2 id="current"></h2>
+   <label for="prompt" data-zh="这一步要做什么？" data-en="What should the learner do?"></label>
+   <textarea id="prompt" rows="3" maxlength="200" dir="auto"></textarea>
+   <label for="hint" data-zh="提示（可选）" data-en="Hint (optional)"></label>
+   <textarea id="hint" rows="3" maxlength="250" dir="auto"></textarea>
+   <div id="markState"></div>
+   <button id="next" class="primary"></button>
+  </section>
+ </div>
+ <div id="drop" hidden>
+  <h2 data-zh="把截图拖进来，或直接粘贴" data-en="Drop or paste screenshots here"></h2>
+  <p data-zh="一张图对应一步。可多选静态 PNG、JPEG、WebP，每张最多 12 MiB。" data-en="One screenshot per step. Select multiple still PNG, JPEG or WebP images up to 12 MiB each."></p>
+  <button id="browse" class="primary" data-zh="选择截图" data-en="Choose screenshots"></button>
+ </div>
+ <p class="caption" data-zh="也可在这里粘贴或拖入截图。内容仅留在当前页面，关闭前请保存项目。遮挡区域在导出时永久覆盖。" data-en="Paste or drop images here. Work stays in this tab. Save the project before closing. Redactions become permanent on export."></p>
+</section>
+<section id="try" hidden>
+ <div class="bar editorHead"><button id="return" data-zh="← 继续编辑" data-en="← Edit"></button><span data-zh="试练 · 已应用遮挡" data-en="Preview · redactions applied"></span><button id="deliver" class="primary" data-zh="导出与保存 ↓" data-en="Export & save ↓"></button></div>
+ <div id="live"></div>
+</section>
+<footer class="mainfoot">
+ <div class="row"><span data-zh="截图在本机处理" data-en="Local processing"></span><a href="./index.html" download="ClickDrill.html" id="offline" data-zh="保存离线工具" data-en="Save offline tool"></a></div>
+ <div class="row"><a href="https://github.com/wang-builds/clickdrill/issues" target="_blank" rel="noopener noreferrer" data-zh="反馈问题" data-en="Feedback"></a><a href="mailto:a3152557994@gmail.com?subject=ClickDrill" data-zh="找贺洋做培训案例" data-en="Work with Yang He"></a></div>
+</footer>
+<input id="images" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
+<input id="returns" type="file" accept=".json,application/json" multiple hidden>
+<input id="doc" type="file" accept=".json,application/json" hidden>
+<dialog id="dialog" aria-labelledby="dTitle"><div class="bar"><h2 id="dTitle"></h2><button type="button" id="close" aria-label="Close">×</button></div><div id="dialogBody"></div></dialog>
+<div role="status" id="notice" hidden></div>

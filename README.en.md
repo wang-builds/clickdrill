@@ -1,0 +1,33 @@
+# ClickDrill
+
+**Turn screenshots into hands-on software practice.** Mark a target on each screenshot and give learners one offline HTML file. No accounts, browser extensions or training server.
+
+[**Try it**](https://wang-builds.github.io/clickdrill/#en) · [**Take the challenge**](https://wang-builds.github.io/clickdrill/#en-test) · [**Review a group**](https://wang-builds.github.io/clickdrill/#en-review) · [中文](README.md)
+
+[![ClickDrill with a fictional coffee shop order](docs/media/demo-en.png)](https://wang-builds.github.io/clickdrill/#en)
+
+## Practice a milk swap
+
+A customer wants oat milk in a latte. Find the right drink, choose the milk, then check that the order increases from ¥72 to ¥75 before saving. Try tapping the wrong drink first. You'll see the miss when you finish. The café is fictional.
+
+**Learn** shows the target. **Challenge** hides it. A first try counts only if the first click is correct without a hint. Review where you clicked, then retry only the steps you missed or needed help with. Retries leave the first challenge report intact.
+
+## Teach a group without a backend
+
+1. Choose **Create a drill**. Paste, drop or select one screenshot per step. Write each task and drag a rectangle over its correct control. Add optional hints, reorder steps or duplicate a screen.
+2. Paint over private fields with **Redact**, preview the drill and check every image and label. Save both the learner HTML and the matching editable project JSON.
+3. Share the HTML with your learners. They can open it in a browser offline, practice and download a personal text report. After Challenge they can optionally give you a separate JSON return.
+4. Open the corresponding project and choose **Returns**. Select the batch together. Pick the steps to revisit and download a shorter refresher with its own matching project.
+
+[Try group review](https://wang-builds.github.io/clickdrill/#en-review) with six simulated attempts. Only two first tries succeed on the second step. Make a refresher for just that task. Imported returns replace the simulation.
+
+## What leaves the browser?
+
+Nothing is sent automatically. The hosted page loads from GitHub Pages. You can save the tool at the bottom of the page and use it offline. Use a browser that runs JavaScript, as attachment viewers may disable it. Save before reloading.
+
+- The practice HTML includes the screenshots with redactions applied, task text, hints, targets and player. The project JSON preserves editable steps, including partial drafts. Redactions are baked into exported pixels in both formats. Check every copy, including duplicate screenshots, and review all wording. There is no automatic privacy detection.
+- A personal text report contains task text, title and performance. No screenshots or click coordinates. The optional return contains only a lesson version, a random attempt ID, miss counts and hint flags. It has no name, device ID, images, task text or click coordinates.
+- Repeated copies of the same return count once. A new challenge counts as another attempt. Editing creates a new version. Keep matching project files. The player includes the answers and returns are editable. Use this for practice, never as proof of identity or competence.
+- One target per step, up to 24 steps. Static PNG, JPEG and WebP up to 12 MiB and 24 megapixels each. Images are scaled to a maximum side of 2200 pixels. The combined encoded image limit is 32 MiB. Up to 200 returns per batch. The first 20 misses per step are marked visually, all misses count.
+
+[Build and test](DEVELOPMENT.md) · [Report a problem using synthetic data](https://github.com/wang-builds/clickdrill/issues) · [Ask Yang He about a training pilot](mailto:a3152557994@gmail.com?subject=ClickDrill)

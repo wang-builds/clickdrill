@@ -1,0 +1,38 @@
+{
+  "title": "Coffee shop · Oat milk swap",
+  "steps": [
+    {
+      "prompt": "Open the latte to change its milk.",
+      "hint": "Choose Caffè Latte in the middle row.",
+      "image": "step1-en.png",
+      "target": {
+        "x": 0.03809524,
+        "y": 0.51509434,
+        "w": 0.92380952,
+        "h": 0.21698113
+      }
+    },
+    {
+      "prompt": "The customer wants oat milk. Select it.",
+      "hint": "Look for the grain icon at bottom left and the ¥3 charge.",
+      "image": "step2-en.png",
+      "target": {
+        "x": 0.03809524,
+        "y": 0.75849057,
+        "w": 0.45357143,
+        "h": 0.19622642
+      }
+    },
+    {
+      "prompt": "Check the ¥3 increase and save the change.",
+      "hint": "The new total is ¥75. Tap Save changes at bottom right.",
+      "image": "step3-en.png",
+      "target": {
+        "x": 0.51428571,
+        "y": 0.80566038,
+        "w": 0.44761905,
+        "h": 0.15849057
+      }
+    }
+  ]
+}

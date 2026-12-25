@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'">
+<title>ClickDrill · Picture checks</title>
+<style>
+body{font:16px/1.5 system-ui;max-width:48rem;margin:3rem auto;padding:0 1rem;color:#162336}
+pre{white-space:pre-wrap} [data-state=passed]{color:#126143} [data-state=failed]{color:#a51e36}
+</style>
+<h1>Picture checks</h1>
+<p>Offline, generated test pixels only. No screenshots or personal files needed.</p>
+<pre id="log" data-state="running"></pre>
+<script src="../src/pictures.js"></script>
+<script>
+'use strict';
+const log = document.getElementById('log');
+let count = 0;
+const ok = (value, label) => {
+  if (!value) throw Error(label);
+  log.textContent += '✓ ' + label + '\n';
+  count++;
+};
+async function rejected(fn, code, label) {
+  try { await fn(); } catch (e) { ok(e.message === code, label + ' (' + e.message + ')'); return; }
+  throw Error('Unexpected acceptance: ' + label);
+}
+const fixture = (width, height) => {
+  const c = document.createElement('canvas');
+  c.width = width;
+  c.height = height;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ff0000';
+  ctx.fillRect(0, 0, width - 1, height - 1);
+  return c;
+};
+const bytes = data => Uint8Array.from(atob(data.split(',')[1]), ch => ch.charCodeAt(0));
+async function main() {
+  const {read, restore, flatten} = DrillPictures;
+  const c = fixture(100, 80);
+  const png = c.toDataURL('image/png');
+  const raw = bytes(png);
+  const pngFile = payload => new File([payload], 'test.png', {type:'image/png'});
+  const pic = await read(pngFile(raw));
+  ok(pic.width === 100 && pic.height === 80, 'PNG size');
+  const jpg = c.toDataURL('image/jpeg');
+  const jpeg = bytes(jpg);
+  const clean = await read(new File([jpeg], 'test.JPG', {type:'image/jpeg'}));
+  ok(clean.height === 80, 'JPEG');
+  const comment = new Uint8Array([255,254,0,8,83,69,67,82,69,84]);
+  const tagged = new Blob([jpeg.slice(0,2), comment, jpeg.slice(2)], {type:'image/jpeg'});
+  ok((await read(tagged)).image === clean.image, 'JPEG comment removed');
+  // Same 100 x 80 test grid in VP8, for browsers without a WebP encoder.
+  const fixtureWebP = 'data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQBQCdASpkAFAAPm02mUmkIyKhIOgAgA2JaQB2APwAAA7sqvl7jT3k306dOnTp06OAAP7wm0P//kFywuuRr//8gP+QH/ID/+PfFuOg1mgQAAAAAAA=';
+  const webp = c.toDataURL('image/webp');
+  const data = webp.startsWith('data:image/webp;') ? webp : fixtureWebP;
+  ok((await read(new File([bytes(data)], 'test.webp', {type:'image/webp'}))).width === 100, 'WebP');
+  const large = await read(pngFile(bytes(fixture(4400, 40).toDataURL())));
+  ok(large.width === 2200 && large.height === 20, 'Long side capped, same aspect ratio');
+  const masks = [{x:.25, y:.25, w:.25, h:.25}, {x:0, y:0, w:.02, h:.02}];
+  const masked = await flatten(pic.image, masks);
+  ok(masked.startsWith('data:image/png;base64,') && !masked.includes(pic.image.slice(22)), 'Fresh PNG');
+  const saved = await restore(masked);
+  ok(saved.width === 100 && saved.height === 80, 'Saved dimensions');
+  const img = new Image();
+  img.src = saved.image;
+  await img.decode();
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const rgba = (x,y) => ctx.getImageData(x,y,1,1).data.join(',');
+  const ink = '22,35,54,255';
+  ok(rgba(30,25) === ink && rgba(0,0) === ink, 'Fully opaque mask and clipped edge');
+  ok(rgba(23,18) === ink && rgba(51,41) === ink, 'Two-pixel safety margin');
+  ok(rgba(22,17) === '255,0,0,255' && rgba(52,42) === '255,0,0,255', 'Uncovered pixels remain');
+  ok(rgba(99,79) === '255,255,255,255', 'Transparency flattened over white');
+  const hidden = await flatten(pic.image, [{x:0,y:0,w:1,h:1}]);
+  const different = fixture(100,80);
+  different.getContext('2d').clearRect(0,0,100,80);
+  ok(hidden === await flatten(different.toDataURL(), [{x:0,y:0,w:1,h:1}]), 'Same pixels after masking different originals');
+  await rejected(() => read(pngFile('<svg xmlns="http://www.w3.org/2000/svg"/>')), 'TYPE', 'Disguised SVG');
+  await rejected(() => read(new File([raw], 'test.jpg', {type:'image/jpeg'})), 'TYPE', 'Mismatched type');
+  await rejected(() => read(pngFile(raw.slice(0,-1))), 'CORRUPT', 'Truncated PNG');
+  await rejected(() => read(new Blob([bytes(jpg).slice(0,-2)])), 'CORRUPT', 'Truncated JPEG');
+  await rejected(() => read(pngFile(new Uint8Array(12 * 1024 * 1024 + 1))), 'SIZE', 'Oversized source');
+  const huge = raw.slice();
+  new DataView(huge.buffer).setUint32(16, 99999);
+  await rejected(() => read(pngFile(huge)), 'DIMENSIONS', 'Huge header rejected before decoding');
+  await rejected(() => restore('data:image/svg+xml;base64,PHN2Zy8+'), 'TYPE', 'Non-raster project data');
+  await rejected(() => restore('data:image/png;base64,!!!!'), 'CORRUPT', 'Broken base64');
+  await rejected(() => restore('/outside.png'), 'TYPE', 'External source');
+  await rejected(() => flatten(pic.image, [{x:0,y:0,w:1.1,h:1}]), 'MASK', 'Off-image mask');
+  await rejected(() => flatten(pic.image, [{x:0,y:0,w:NaN,h:1}]), 'MASK', 'Non-finite mask');
+  await rejected(() => flatten(pic.image, new Array(1)), 'MASK', 'Sparse mask list');
+  log.textContent += '\n' + count + ' checks passed.';
+  log.dataset.state = 'passed';
+}
+main().catch(e => { log.textContent += '✗ ' + e.message; log.dataset.state = 'failed'; });
+</script>
+</html>
