@@ -51,3 +51,9 @@ Complete one challenge and try returning both its file and its code. Count only 
 - `src/core.js` snapshots the target order, scores a single round and stores the first 20 missed locations per step in memory. Text reports contain no coordinates.
 - `src/returns.js` validates every answer and deduplicates the batch by attempt ID. The first valid copy wins. IDs distinguish versions and attempts. They do not authenticate users or prove completion.
 - `src/shared.js` renders the learner view in both the editor and exported files. `src/app.js` handles authoring, export, re-import and facilitator review. All course text renders as text. Keep it out of HTML markup when extending the application.
+
+## CutWord practice pages
+
+The editable projects in `example/cutword-zh.json` and `example/cutword-en.json` were exported through ClickDrill using five steps from the public CutWord ferry example. To inspect or modify them, open the JSON project in the editor. Rebuild the site to regenerate the two practice pages. Their links to CutWord are specific to these examples. They are not included in the offline kit or in learner files you export.
+
+The screenshot source is [CutWord Web at bf97de3](https://github.com/wang-builds/cutword/tree/bf97de3b81a716a92819cbc781d9a165f076374a/web), © 2026 Wang Builds. Its [MIT license](https://github.com/wang-builds/cutword/blob/bf97de3b81a716a92819cbc781d9a165f076374a/LICENSE) applies to CutWord.

@@ -60,3 +60,38 @@ with ZipFile(out / 'ClickDrill-1.0.zip', 'w') as bundle:
         entry.create_system = 3
         entry.external_attr = 0o100644 << 16
         bundle.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+
+# Two customer-facing worked examples exported by the editor itself.
+# The links and sizing belong only to these public tutorials, never user exports.
+for language in ['zh', 'en']:
+    example = json.loads((root / 'example' / f'cutword-{language}.json').read_text(encoding='utf-8'))
+    assert example['lang'] == language and len(example['steps']) == 5
+    cn = language == 'zh'
+    callout = '现在去剪字实操 ↗' if cn else 'Try the real edit ↗'
+    create = '用点练做自己的教程' if cn else 'Make a drill with ClickDrill'
+    notice = ('这是截图练习，最后一步不会真的下载字幕。可随时打开剪字，在示例里做一次。'
+              if cn else 'Screenshot practice. The last click simulates a download. Open CutWord to get real files.')
+    aside = f"""<div class="handoff">
+    <p>{notice}</p>
+    <a class="btn primary" id="real" href="https://wang-builds.github.io/cutword/#{language}" target="_blank" rel="noopener noreferrer">{callout}</a>
+    <a href="https://wang-builds.github.io/clickdrill/#{language}" id="make">{create}</a>
+    </div>"""
+    styles = """<style>
+    .handoff{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:14px 0 26px;font-size:14px}
+    .handoff p{flex:1;min-width:210px;color:var(--soft)}
+    .reader .view:not(.zoom) .board{max-width:454px}
+    .reader .view:not(.zoom){max-height:none;min-height:315px}
+    .reader .brief{min-height:300px}
+    .reader .target:after{top:0;left:98%}
+    .reader .reveal .picture{max-width:454px}
+    .reader .bar{margin-bottom:0}
+    @media(max-width:780px){
+      .reader .brief,.reader .view:not(.zoom){min-height:0}
+      .handoff{gap:10px;padding-block:12px 16px}
+      .handoff p{flex-basis:100%;font-size:13px}
+      .handoff a{font-size:13px}
+    }
+    </style>"""
+    page = reader.replace('@@DRILL@@', safe(example)).replace('</head>',styles+'</head>')
+    page = page.replace('<div id="drill">',aside+'<div id="drill">')
+    (out / f'cutword-{language}.html').write_text(page,encoding='utf-8')

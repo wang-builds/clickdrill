@@ -14,6 +14,10 @@ A customer wants oat milk in a latte. Find the right drink, choose the milk, the
 
 **Learn** shows the target. **Challenge** hides it. A first try counts only if the first click is correct without a hint. Review where you clicked, then retry only the steps you missed or needed help with. Retries leave the first challenge report intact.
 
+## Practice a real tool
+
+I used ClickDrill to teach a task in [CutWord](https://github.com/wang-builds/cutword). In the [five-step practice](https://wang-builds.github.io/clickdrill/cutword-en.html), keep a ferry departure time when a retake overlaps a translated caption. Then open the real editor from the practice page and export the corrected subtitles. The screens come from my own application with fictional sample data.
+
 ## When a chat app only previews the attachment
 
 Save the HTML file first. Open [Join](https://wang-builds.github.io/clickdrill/#en-join) in a browser and choose the saved file. The link itself contains no course. The tool reads lesson data without running attachment scripts. Offline, use Join in ClickDrill.html from the kit.
