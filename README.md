@@ -6,7 +6,7 @@
 
 [**下载 1.0 离线包**](https://wang-builds.github.io/clickdrill/ClickDrill-1.0.zip)　·　[**手机打开收到的练习**](https://wang-builds.github.io/clickdrill/#zh-join)　·　[培训试做与岗位联系](https://wang-builds.github.io/clickdrill/#zh-contact)
 
-**带新人做售后？** [接四通模拟来电](https://wang-builds.github.io/clickdrill/support-zh.html) · [讲师包与补练](https://wang-builds.github.io/clickdrill/support-zh.html#coach)
+**带新人做售后？** [贺洋的挑错本 · 钱退了，货都拦住了吗？](https://wang-builds.github.io/portfolio/notes/refund/) · [接四通模拟来电](https://wang-builds.github.io/clickdrill/support-zh.html) · [讲师包与补练](https://wang-builds.github.io/clickdrill/support-zh.html#coach)
 
 [![点练中，咖啡店员正在练习给拿铁更换燕麦奶](docs/media/demo.png)](https://wang-builds.github.io/clickdrill/#zh)
 
