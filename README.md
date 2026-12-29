@@ -6,13 +6,13 @@
 
 [**下载 1.0 离线包**](https://wang-builds.github.io/clickdrill/ClickDrill-1.0.zip)　·　[**手机打开收到的练习**](https://wang-builds.github.io/clickdrill/#zh-join)　·　[培训试做与岗位联系](https://wang-builds.github.io/clickdrill/#zh-contact)
 
-**带新人做售后？** [贺洋的挑错本 · 钱退了，货都拦住了吗？](https://wang-builds.github.io/portfolio/notes/refund/) · [接四通模拟来电](https://wang-builds.github.io/clickdrill/support-zh.html) · [讲师包与补练](https://wang-builds.github.io/clickdrill/support-zh.html#coach)
+**带新人做售后？** [贺洋的挑错本 · 看 52 秒带教](https://wang-builds.github.io/portfolio/notes/refund/#watch) · [接四通模拟来电](https://wang-builds.github.io/clickdrill/support-zh.html) · [讲师包与补练](https://wang-builds.github.io/clickdrill/support-zh.html#coach)
 
 [![点练中，咖啡店员正在练习给拿铁更换燕麦奶](docs/media/demo.png)](https://wang-builds.github.io/clickdrill/#zh)
 
 ## 已退款，两件都拦住了吗？
 
-一单拆成两件，仓库只确认停了一件。另一件快递已经揽收。客户追问两件会不会送来，你会怎么回答？
+客户来电问两件货是不是都拦住了。先别看答案，找出快递员揽收的包裹号。再把题目换成[同一件货的两条冲突记录](https://wang-builds.github.io/clickdrill/support-zh.html#retry-2)，试试还能不能用刚才的说法。
 
 [![四张虚构售后工单，先看仓库和物流记录，再回客户](docs/media/support-zh.png)](https://wang-builds.github.io/clickdrill/support-zh.html)
 

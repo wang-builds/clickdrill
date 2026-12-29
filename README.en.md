@@ -12,7 +12,7 @@
 
 ## Refund issued. Are both parcels stopped?
 
-The depot stopped one parcel. A driver collected the other. The customer wants to know whether anything will arrive. What can you safely promise?
+[Watch the 52-second walkthrough](https://wang-builds.github.io/portfolio/notes/refund/#watch) or [try the next ticket](https://wang-builds.github.io/clickdrill/support-en.html#retry-2). The recording shows what happens when you promise both parcels have been stopped. Look at the IDs before you revise the reply. The tickets are fictional. The clip uses synthetic English narration with English and Chinese captions.
 
 [![A support call with dispatch records and a choice of three replies](docs/media/support-en.png)](https://wang-builds.github.io/clickdrill/support-en.html)
 
