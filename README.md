@@ -6,7 +6,23 @@
 
 [**下载 1.0 离线包**](https://wang-builds.github.io/clickdrill/ClickDrill-1.0.zip)　·　[**手机打开收到的练习**](https://wang-builds.github.io/clickdrill/#zh-join)　·　[培训试做与岗位联系](https://wang-builds.github.io/clickdrill/#zh-contact)
 
+**带新人做售后？** [接四通模拟来电](https://wang-builds.github.io/clickdrill/support-zh.html) · [讲师包与补练](https://wang-builds.github.io/clickdrill/support-zh.html#coach)
+
 [![点练中，咖啡店员正在练习给拿铁更换燕麦奶](docs/media/demo.png)](https://wang-builds.github.io/clickdrill/#zh)
+
+## 已退款，两件都拦住了吗？
+
+一单拆成两件，仓库只确认停了一件。另一件快递已经揽收。客户追问两件会不会送来，你会怎么回答？
+
+[![四张虚构售后工单，先看仓库和物流记录，再回客户](docs/media/support-zh.png)](https://wang-builds.github.io/clickdrill/support-zh.html)
+
+1. [接电话](https://wang-builds.github.io/clickdrill/support-zh.html)。四单分别练拆包、记录冲突、查无回执和收到新回执。选错会解释原因。试试先不看提示。
+2. [查第一单](https://wang-builds.github.io/portfolio/work/#support/T-83)。在模拟后台分别查仓库和物流记录，下载跟进单，与自己的回答对照。
+3. [带同事练](https://wang-builds.github.io/clickdrill/support-zh.html#coach)。请对方自愿分享首轮回条码。贴入后可复制只含题号的补练链接。原回条保持不变。两种语言分别统计。
+
+[下载中文讲师包](https://wang-builds.github.io/clickdrill/support-kit-zh.zip)，解压后读 `START.txt`。包内有四单练习、独立复测题、编辑器和同版本截图项目。截图项目可改提示、任务和标注，图中文字随截图固定。逐个选项的解释是这个案例的定制功能。订单和回执均为虚构。
+
+需要做自己团队的一段流程，可以[把常见误答告诉贺洋](https://wang-builds.github.io/clickdrill/support-zh.html#workWith)。先用虚构资料沟通，确认范围、费用和时间后再开始。
 
 ## 一杯拿铁，三个动作
 

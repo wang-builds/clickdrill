@@ -6,7 +6,21 @@
 
 [**Download the 1.0 kit**](https://wang-builds.github.io/clickdrill/ClickDrill-1.0.zip) · [**Open a lesson on mobile**](https://wang-builds.github.io/clickdrill/#en-join) · [Training and hiring](https://wang-builds.github.io/clickdrill/#en-contact)
 
+**Onboarding a support team?** [Take four fictional calls](https://wang-builds.github.io/clickdrill/support-en.html) · [Run a team session](https://wang-builds.github.io/clickdrill/support-en.html#coach)
+
 [![ClickDrill with a fictional coffee shop order](docs/media/demo-en.png)](https://wang-builds.github.io/clickdrill/#en)
+
+## Refund issued. Are both parcels stopped?
+
+The depot stopped one parcel. A driver collected the other. The customer wants to know whether anything will arrive. What can you safely promise?
+
+[![A support call with dispatch records and a choice of three replies](docs/media/support-en.png)](https://wang-builds.github.io/clickdrill/support-en.html)
+
+[Try the calls](https://wang-builds.github.io/clickdrill/support-en.html) before reading any hints. Four fictional cases cover split shipments, conflicting scans, missing records and a new update. Each reply has its own explanation. [Check the first ticket in the simulated help desk](https://wang-builds.github.io/portfolio/work/#support/T-83) (Chinese).
+
+[Run a session](https://wang-builds.github.io/clickdrill/support-en.html#coach) with the [English trainer kit](https://wang-builds.github.io/clickdrill/support-kit-en.zip). Unzip it and read `START.txt`. It includes a follow-up question, the practice page, the editor and a matching screenshot project. You can change prompts, hints and targets. Text inside screenshots stays fixed. Reply-specific feedback is custom to this case. Paste voluntary return codes to share a practice link containing only ticket numbers. The original attempts stay intact.
+
+[Discuss a paid pilot with Yang](https://wang-builds.github.io/clickdrill/support-en.html#workWith) using a fictional example. We can agree on scope, timing and price before starting.
 
 ## Practice a milk swap
 

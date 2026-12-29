@@ -1,0 +1,215 @@
+{
+  "lessonId": "d11c20261229000000000002",
+  "prompts": [
+    {
+      "ticket": "T-83",
+      "name": "Split shipment",
+      "prompt": "“I got my refund. Did you stop both parcels?”",
+      "intro": "One order, two parcels. The refund went through at 10:03. A stop request followed at 10:04.",
+      "rows": [
+        [
+          "10:05",
+          "Depot",
+          "P4",
+          "Dispatched"
+        ],
+        [
+          "10:06",
+          "Depot",
+          "P3",
+          "Stop confirmed"
+        ],
+        [
+          "10:09",
+          "Carrier",
+          "P4",
+          "Collected by driver"
+        ]
+      ],
+      "hint": "Check the IDs. Which parcel did the driver collect?",
+      "answers": [
+        [
+          "You were refunded and the depot got our request, so neither parcel will arrive.",
+          "The refund tells us about the payment. Check the pickup scan for P4."
+        ],
+        [
+          "We stopped P3. I’ll request a hold on P4 with the carrier and update you by 10:30.",
+          "P3 was stopped at the depot. P4 is with the carrier. You can promise a follow-up while you wait for their reply."
+        ],
+        [
+          "The driver collected your order at 10:09. Please refuse both parcels on arrival.",
+          "The pickup scan only covers P4. P3 has a separate stop confirmation."
+        ]
+      ],
+      "key": 1,
+      "rule": "Account for each parcel separately."
+    },
+    {
+      "ticket": "T-84",
+      "name": "Conflicting scans",
+      "prompt": "“The depot stopped it. Why is tracking moving?”",
+      "intro": "A different order has one parcel. The customer has a refund and needs a shipping update.",
+      "rows": [
+        [
+          "10:04",
+          "System",
+          "P5",
+          "Stop requested"
+        ],
+        [
+          "10:06",
+          "Depot",
+          "P5",
+          "Stop confirmed"
+        ],
+        [
+          "10:09",
+          "Carrier",
+          "P5",
+          "Collected by driver"
+        ]
+      ],
+      "hint": "Same parcel, conflicting scans. Do we know its current location?",
+      "answers": [
+        [
+          "The logs disagree. I’ll check with both teams and request a hold now.",
+          "Verify the parcel ID and physical handoff. Keep the reference number and set a time to follow up."
+        ],
+        [
+          "The depot confirmed a stop. The last scan must be a mistake, so we can ignore it.",
+          "There is no evidence of an incorrect scan. A delay could cost you the chance to request a hold."
+        ],
+        [
+          "I’ll use the more recent scan. The parcel is definitely on its way to you.",
+          "An update may arrive late. Both records need checking."
+        ]
+      ],
+      "key": 0,
+      "rule": "Check conflicting records while taking action."
+    },
+    {
+      "ticket": "T-85",
+      "name": "Missing records",
+      "prompt": "“No tracking yet. It never shipped, right?”",
+      "intro": "A stop was requested earlier. You just checked the depot and the carrier.",
+      "rows": [
+        [
+          "10:04",
+          "System",
+          "P6",
+          "Stop requested"
+        ],
+        [
+          "10:12",
+          "Depot",
+          "P6",
+          "No reply on file"
+        ],
+        [
+          "10:12",
+          "Carrier",
+          "P6",
+          "No pickup scan"
+        ]
+      ],
+      "hint": "Think about what an empty log proves. Who has the handoff sheet?",
+      "answers": [
+        [
+          "You’re right. I checked both systems. With no pickup scan, it’s still at the depot.",
+          "Scans can arrive late. The depot has yet to confirm the location."
+        ],
+        [
+          "I’ll repeat the stop request a few times to be sure.",
+          "Repeated requests still leave you without a reply. Check the handoff sheet."
+        ],
+        [
+          "I can’t confirm yet. I’ll check the handoff sheet and scans, then call by 10:30.",
+          "State what you know, what you will check and when you will follow up. Keep the ticket open."
+        ]
+      ],
+      "key": 2,
+      "rule": "When records are missing, give a next step and a time."
+    },
+    {
+      "ticket": "T-86",
+      "name": "A new update",
+      "prompt": "“The driver picked it up. Did the hold work?”",
+      "intro": "Another refunded order. Check the latest message from the carrier.",
+      "rows": [
+        [
+          "13:10",
+          "Carrier",
+          "P7",
+          "Collected by driver"
+        ],
+        [
+          "13:18",
+          "Support",
+          "P7",
+          "Hold requested"
+        ],
+        [
+          "15:05",
+          "Carrier",
+          "P7",
+          "Stopped. Returning to depot"
+        ]
+      ],
+      "hint": "A request, a successful hold and a depot receipt are separate events.",
+      "answers": [
+        [
+          "Once the driver collects it, we can only wait for delivery.",
+          "This time you have a new record. The carrier confirmed the hold."
+        ],
+        [
+          "The carrier stopped it. It’s on the way back, with no depot receipt yet.",
+          "Update your reply when new evidence arrives. The carrier confirmed a hold, and depot receipt is still pending."
+        ],
+        [
+          "Yes, the 15:05 confirmation shows the depot already received your parcel.",
+          "The carrier says the parcel is on its way back. The depot has yet to acknowledge it."
+        ]
+      ],
+      "key": 1,
+      "rule": "Report the last confirmed step when new evidence arrives."
+    }
+  ],
+  "steps": [
+    {
+      "file": "support-en-1.png",
+      "target": {
+        "x": 0,
+        "y": 0.73407924,
+        "w": 1,
+        "h": 0.1260082
+      }
+    },
+    {
+      "file": "support-en-2.png",
+      "target": {
+        "x": 0,
+        "y": 0.61281965,
+        "w": 1,
+        "h": 0.1202166
+      }
+    },
+    {
+      "file": "support-en-3.png",
+      "target": {
+        "x": 0,
+        "y": 0.87164947,
+        "w": 1,
+        "h": 0.12835053
+      }
+    },
+    {
+      "file": "support-en-4.png",
+      "target": {
+        "x": 0,
+        "y": 0.73407924,
+        "w": 1,
+        "h": 0.1260082
+      }
+    }
+  ]
+}

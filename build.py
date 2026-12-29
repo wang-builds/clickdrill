@@ -1,6 +1,8 @@
 """Create the offline authoring tool, the standalone player and the public demos."""
 import base64
+import html
 import json
+import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from pathlib import Path
 
@@ -61,6 +63,21 @@ with ZipFile(out / 'ClickDrill-1.0.zip', 'w') as bundle:
         entry.external_attr = 0o100644 << 16
         bundle.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
 
+release_editor = page
+# Keep the 1.0 release unchanged. Only the web home links to the new case.
+block = '<div class="heroActions row">'
+case_link = """<div class="caseLink"><a href="https://wang-builds.github.io/clickdrill/support-zh.html" lang="zh-CN" target="_blank" rel="noreferrer noopener">接四通模拟售后来电 ↗</a><a href="https://wang-builds.github.io/clickdrill/support-en.html" lang="en" target="_blank" rel="noreferrer noopener">Try a customer support call ↗</a></div>"""
+web_style = """<style>
+.hero{position:relative}
+.caseLink{position:absolute;bottom:2px;left:0;font-weight:630;font-size:14px}
+.hero{padding-bottom:35px;margin-bottom:14px}
+html:lang(zh) .caseLink a[lang=en],html:lang(en) .caseLink a[lang=zh-CN]{display:none}
+@media(max-width:900px){.caseLink{position:static;margin-top:-8px}.hero{padding-bottom:14px;margin-bottom:0}}
+</style>"""
+assert page.count(block) == 1
+home = page.replace(block, case_link + block).replace('</head>', web_style+'</head>')
+(out/'index.html').write_text(home,encoding='utf-8')
+
 # Two customer-facing worked examples exported by the editor itself.
 # The links and sizing belong only to these public tutorials, never user exports.
 for language in ['zh', 'en']:
@@ -95,3 +112,45 @@ for language in ['zh', 'en']:
     page = reader.replace('@@DRILL@@', safe(example)).replace('</head>',styles+'</head>')
     page = page.replace('<div id="drill">',aside+'<div id="drill">')
     (out / f'cutword-{language}.html').write_text(page,encoding='utf-8')
+# Publish the standalone support exercise and a trainer kit. Its screenshot
+# project can be opened in the frozen 1.0 editor, including the returns panel.
+for lang in ['zh','en']:
+    case = json.loads(read('support/'+lang+'.json'))
+    assert case['lang']==lang and len(case['steps'])==4
+    title = html.escape(case['title'])
+    summary = html.escape(case['summary'])
+    alternate = 'en' if lang=='zh' else 'zh'
+    nav = '<nav class="row"><a id="toCoach" href="#coach" data-zh="带练" data-en="Trainer"></a><a id="toWork" href="#workWith" data-zh="联系" data-en="Contact"></a>'
+    nav += f'<a href="https://wang-builds.github.io/clickdrill/support-{alternate}.html" target="_blank" rel="noreferrer noopener">{"English" if lang=="zh" else "中文"}</a></nav>'
+    body = read('support/body.html').replace('@@TITLE@@',title).replace('@@SUMMARY@@',summary).replace('@@LANG@@',lang)
+    meta = f"""<meta name="description" content="{summary}">
+<meta property="og:title" content="{title} · ClickDrill">
+<meta property="og:description" content="{summary}">
+<meta property="og:image" content="https://wang-builds.github.io/clickdrill/media/support-{lang}.png">
+<meta property="og:url" content="https://wang-builds.github.io/clickdrill/support-{lang}.html">
+<meta name="twitter:card" content="summary_large_image">"""
+    case_page = render('support',nav,body,safe(case),read('support/case.js'),meta)
+    case_page = case_page.replace('ClickDrill 点练 · Screenshot practice',title+' · ClickDrill')
+    if lang=='en':
+        case_page = case_page.replace('<html lang="zh-CN">','<html lang="en">')
+    case_page = case_page.replace('</head>','<style>'+read('support/case.css')+'</style></head>',1)
+    source = out / f'support-{lang}.html'
+    source.write_text(case_page,encoding='utf-8')
+    if '--support-screens' in sys.argv:
+        continue
+    projection = json.loads((root/'example'/f'support-{lang}.json').read_text(encoding='utf-8'))
+    assert projection['lessonId']==case['lessonId'] and len(projection['steps'])==len(case['steps'])
+    assert projection['prompts']==case['steps'], 'Recapture the changed support screens and review version IDs'
+    lesson={"version":1,"lessonId":case['lessonId'],"lang":lang,"title":case['title'],"steps":[]}
+    for question,frame in zip(case['steps'],projection['steps']):
+        png=(root/'example'/frame['file']).read_bytes()
+        lesson['steps'].append({'prompt':question['prompt'],'hint':question['hint'],
+            'target':frame['target'],'image':'data:image/png;base64,'+base64.b64encode(png).decode()})
+    with ZipFile(out/f'support-kit-{lang}.zip','w') as bundle:
+        for name,data in [('START.txt',read(f'support/coach-{lang}.txt')), (source.name,case_page),
+                          (f'support-{lang}.json',safe(lesson)),('ClickDrill.html',release_editor)]:
+            entry=ZipInfo(name,(2026,12,29,0,0,0))
+            entry.create_system=3
+            entry.external_attr=0o100644<<16
+            bundle.writestr(entry,data.encode('utf-8'),compress_type=ZIP_DEFLATED,compresslevel=9)
+    print('Support exercise and trainer kit:',lang)

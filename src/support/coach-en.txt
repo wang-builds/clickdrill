@@ -1,0 +1,26 @@
+ClickDrill — Refund issued. Is the parcel still coming?
+Trainer notes | Four fictional calls. Confirm your team's own policies before using a real process.
+
+Set up
+1. Unzip the kit. Open support-en.html in a browser or share the practice link
+   https://wang-builds.github.io/clickdrill/support-en.html
+   An attachment preview may block interaction. Use the link on phones, or the extracted file for offline desktop use.
+2. Allow a first attempt without hints. Times like 10:30 are fictional commitments for a call.
+3. A learner can save a private report and optionally share a CD1 return code. It contains version and random attempt IDs, misses and hints. Use an appropriate internal channel. No order details or names are needed.
+
+Coach
+Paste one return per line under “Run a team session”. Each new challenge counts as a new attempt. Duplicates of the same return count once. Hints and mistakes both flag a ticket for practice. Save a summary before closing. Follow-up links contain ticket numbers only and require a connection.
+· T-83 Ask the learner to point out evidence for P3 and P4 separately. Which parcel was stopped?
+· T-84 Ask how to check both teams’ records while requesting a hold and setting a time for an update.
+· T-85 Ask for a response that explains what is still unclear and who will check.
+· T-86 Ask which conclusion changes after 15:05. What is required to confirm receipt at the depot?
+
+Independent check
+Close the exercise. Give the learner a new order. Parcel A only has a shipping label. The carrier has stopped B and the depot has no receipt.
+Ask for a two-sentence reply and the next person to contact. Look for A's unknown location, B's confirmed stop with receipt still pending and a follow-up plan.
+Repeat any missed point. Use the results for teaching only. They cannot verify identity or competence.
+
+Adapt the exercise
+Open ClickDrill.html, choose Open project and load support-en.json. You can edit prompts and hints, mark new targets or replace a screenshot. The screenshot text is baked in. Reply-specific explanations are unique to the custom web exercise.
+You can also export a standard screenshot challenge. Use Returns in the editor to aggregate records for its exact project version. After edits, save a new project and use the matching returns.
+Use fictional data and check every image and line of text before sharing. Distribute only the learner page or practice link. Answers are present in the file.

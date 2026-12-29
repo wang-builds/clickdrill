@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>Refund issued. Is the parcel still coming? · ClickDrill</title>
+<meta name="description" content="Four fictional tickets. Read the dispatch logs, choose a reply and try again if you miss a detail.">
+<meta property="og:title" content="Refund issued. Is the parcel still coming? · ClickDrill">
+<meta property="og:description" content="Four fictional tickets. Read the dispatch logs, choose a reply and try again if you miss a detail.">
+<meta property="og:image" content="https://wang-builds.github.io/clickdrill/media/support-en.png">
+<meta property="og:url" content="https://wang-builds.github.io/clickdrill/support-en.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>*{box-sizing:border-box}
+:root{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#142e2a;--ink:#142e2a;--green:#116750;--dark:#103e35;--orange:#ff7748;--pale:#e2f3ec;--soft:#5b6e67;--line:#d9e1da;--paper:#f7f8f4;background:var(--paper);color-scheme:light}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+button,a,input,textarea,select{font:inherit;color:inherit}
+button,a{text-underline-offset:4px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a.btn{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.35;min-height:40px;padding:10px 15px;text-decoration:none;font-size:14px;font-weight:650;cursor:pointer;border-radius:10px;background:none;transition:background .13s,color .13s,border-color .13s}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex="0"]:focus-visible,summary:focus-visible{outline:3px solid #ed823c;outline-offset:3px}
+a{color:var(--green)}
+a:hover{text-decoration-thickness:2px}
+.quiet,a.quiet{border-color:var(--line);background:white}
+button:not(:disabled):hover,a.btn:hover{background:#e8eeea}
+button.primary,a.primary{color:white;background:var(--green)}
+button.primary:not(:disabled):hover,a.primary:hover{background:#0c5140}
+.wrap{width:min(1170px,calc(100% - 80px));margin:auto}
+.row,.bar,.brand,.pbar,.switch,.counter,.pick,.tools,.mainfoot{display:flex;align-items:center;gap:12px}
+.bar,.pbar,.counter,.mainfoot{justify-content:space-between}
+.bar{min-height:76px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:780;letter-spacing:-1px;gap:9px}
+.brand small{font-size:16px;font-weight:650;letter-spacing:0;margin-left:1px}
+.brand svg{width:37px;height:37px;flex-shrink:0}
+.mainfoot{font-size:13px;color:var(--soft);padding:22px 0 34px;flex-wrap:wrap}
+.mainfoot a{font-weight:530}
+.trainer{background:white;box-shadow:0 8px 33px #22392708,0 2px 4px #22392706;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.pbar{min-height:74px;padding:14px 24px}
+.lessonName{min-width:0}
+.lessonName h2{font-size:18px;font-weight:680;letter-spacing:-.35px;overflow-wrap:anywhere}
+.mark{width:16px;height:17px;border:2px solid var(--green);border-radius:4px;flex:none;position:relative}
+.mark:before,.mark:after{content:"";position:absolute;top:-2px;bottom:-2px;background:var(--green);width:2px}
+.mark:before{left:3px}
+.mark:after{width:6px;height:2px;top:4px;left:8px;box-shadow:0 4px var(--green)}
+.switch{border-radius:12px;background:#eff2ed;padding:4px;gap:2px;flex:none}
+.switch button{min-height:34px;padding:7px 16px;font-weight:620;font-size:14px;border-radius:9px;color:#52605b;white-space:nowrap}
+.switch button[aria-pressed=true]{color:var(--green);background:white;box-shadow:0 1px 5px #0c352415;border:1px solid #e0e4de}
+.activity{display:grid;grid-template-columns:32% minmax(0,1fr);border-top:1px solid var(--line)}
+.brief{background:var(--dark);color:#fff;padding:clamp(24px,3vw,40px) clamp(20px,2.6vw,36px) 26px;display:flex;flex-direction:column;min-width:0;position:relative;overflow-wrap:anywhere}
+.counter{color:#b6d9cc;font-size:14px;letter-spacing:.02em;font-weight:560}
+.counter b{font:600 14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#ecefdc;white-space:nowrap}
+.progress{display:flex;height:5px;gap:5px;margin:12px 0 30px}
+.progress i{flex:1;background:#ffffff30;border-radius:3px}
+.progress .current{background:#ff9465}
+.progress .past{background:#acf0bd}
+.task{font-size:clamp(22px,2.2vw,30px);line-height:1.4;letter-spacing:-.5px;max-height:9em;overflow:auto}
+.hint{font-size:15px;color:#c0ded2;margin:14px 0;line-height:1.75;white-space:pre-wrap}
+.status{color:#ffb497;font-size:14px;font-weight:600}
+.ptools{margin-top:auto;gap:6px;flex-wrap:wrap;padding-top:24px}
+button.darkbtn{color:#effaf3;background:transparent;border-color:#ffffff40;font-size:13px;min-height:37px;padding:9px 12px}
+button.darkbtn:hover:not(:disabled){background:#ffffff26}
+.view{min-width:0;display:flex;align-items:center;padding:clamp(18px,2.7vw,34px);background:radial-gradient(#cedeD5 1px,transparent 1px) 0 0/15px 15px,#edf2ed;overflow:auto;max-height:640px}
+.picture{position:relative;isolation:isolate;width:100%;margin:auto;flex:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;line-height:0}
+.picture img{display:block;width:100%;pointer-events:none}
+.board{cursor:crosshair;border-radius:13px;box-shadow:0 12px 24px #4567541a,0 2px 6px #45675415;overflow:hidden;touch-action:manipulation}
+.view.zoom{align-items:flex-start}
+.zoom .board{width:172%;min-width:690px}
+.target,.solution,.mask,.miss,.cursor{position:absolute;pointer-events:none}
+.target,.solution{border:3px solid #f75923;box-shadow:0 0 0 2px #fff,0 2px 10px #b84b2033,inset 0 0 0 1px white;border-radius:9px;background:#ff6f3411}
+.target:after{content:"";position:absolute;width:14px;height:14px;border:3px solid white;border-radius:50%;background:#fa602c;top:50%;left:65%;transform:translate(-50%,-50%);box-shadow:0 0 0 7px #ff774854,0 1px 7px #70372166}
+.miss,.cursor{background:#ac2e24;color:white;border:2px solid #fff;border-radius:50%;line-height:1;min-width:24px;height:24px;display:grid;place-items:center;font-weight:700;transform:translate(-50%,-50%);font-size:18px;box-shadow:0 2px 8px #432b2250}
+.cursor{background:#167df5}
+.finished{padding:24px 30px 30px;border-top:1px solid var(--line)}
+.scoreTitle{font-size:25px;letter-spacing:-.6px}
+.caption{font-size:14px;color:var(--soft);margin-top:7px}
+.resultTools{margin:16px 0 24px;flex-wrap:wrap;gap:8px}
+.review{display:grid;grid-template-columns:38% minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-top:22px}
+.picks{display:flex;flex-direction:column;gap:6px;max-height:395px;overflow:auto}
+.pick{justify-content:flex-start;align-items:flex-start;text-align:left;padding:12px;overflow-wrap:anywhere;font-size:15px;line-height:1.5;flex:none}
+.pick[aria-pressed=true]{background:var(--pale)}
+.number{display:inline-grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:8px;width:35px;min-height:34px;flex:none;font:650 14px/1.3 ui-monospace,monospace;color:var(--green)}
+.pick small{display:block;margin-top:4px;color:var(--soft);font-weight:500}
+.solution{border-color:#088558;background:#068b5a16}
+.reveal .picture{box-shadow:0 0 0 1px var(--line);overflow:hidden;border-radius:9px}
+.reveal .miss{font-size:14px;height:19px;min-width:19px}
+.reveal{min-width:0}
+.reveal .caption{margin-block:12px}
+.reader .wrap{max-width:1100px}
+.reader .bar{margin-bottom:25px}
+.reader .bar p{color:var(--soft);font-size:14px;text-align:right}
+.reader .caption{padding-bottom:14px}
+@media(max-width:970px){
+ .wrap{width:calc(100% - 48px)}
+ .brief{padding:24px}
+ .progress{margin-bottom:18px}
+ .ptools{padding-top:12px}
+ .activity{grid-template-columns:34% minmax(0,1fr)}
+ .pbar{padding:14px 19px}
+ .view{padding:20px}
+}
+@media(max-width:780px){
+ .wrap{width:min(calc(100% - 28px),680px)}
+ .activity,.review{grid-template-columns:minmax(0,1fr)}
+ .trainer{border-radius:16px}
+ .bar{min-height:62px}
+ .pbar{min-height:60px;gap:10px;flex-wrap:wrap;padding:10px 14px}
+ .lessonName{gap:7px}
+ .lessonName h2{font-size:16px}
+ .switch button{font-size:13px;min-height:34px;padding:6px 12px}
+ .brief{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:16px 18px 14px}
+ .counter{grid-column:1;gap:10px;font-size:13px}
+ .counter b{font-size:13px}
+ .progress{grid-column:2;margin:0 0 0 16px;height:4px}
+ .task,.hint,.status,.ptools{grid-column:1/-1}
+ .task{font-size:20px;margin-top:10px;line-height:1.45}
+ .hint{font-size:14px;margin:6px 0 0;line-height:1.5}
+ .ptools{padding-top:12px}
+ button.darkbtn{padding:6px 11px}
+ .view{padding:14px;max-height:490px}
+ .board{border-radius:8px}
+ .target,.solution{border-width:2px;border-radius:5px}
+ .target:after{width:9px;height:9px;border-width:2px;box-shadow:0 0 0 4px #ff774854}
+ .brand{font-size:20px;gap:7px}
+ .brand svg{width:32px;height:32px}
+ .brand small{font-size:14px}
+ .finished{padding:17px}
+ .scoreTitle{font-size:21px}
+ .review{gap:15px}
+ .picks{max-height:212px}
+ .pick{font-size:14px;padding:8px}
+ .reader .bar{margin-bottom:14px}
+ .reader .bar p{font-size:12px}
+ .mainfoot{gap:8px;padding-top:15px}
+}
+@media(max-width:485px){
+ .wrap{width:calc(100% - 24px)}
+ .mark,.brand small{display:none}
+ .pbar{padding:10px 12px;gap:6px}
+ .lessonName h2{font-size:14px}
+ .switch{padding:3px}
+ .switch button{padding:6px 9px;font-size:12px}
+ .view{padding:9px}
+ .resultTools button{font-size:13px;padding:9px}
+ .progress{margin-left:12px}
+ .brief{padding:14px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.slipText{margin:-8px 0 18px;font-size:13px}
+.manualCopy{flex-basis:100%;font:14px/1.55 ui-monospace,monospace;width:100%;padding:10px;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+</style>
+<style>.support{padding-bottom:28px}
+.support .wrap{width:min(1090px,calc(100% - 80px))}
+.support .bar{min-height:72px}
+.support .row{flex-wrap:wrap;gap:10px}
+.support button,.support a.btn{min-height:42px}
+.support .quiet{border-color:#cad7d0}
+.support .fine,.support #links{color:var(--soft);font-size:13px;line-height:1.6}
+.support a{text-underline-offset:3px}
+.support [tabindex="-1"]:focus{outline:none}
+.support .bar a{font-size:14px;font-weight:650;text-decoration:none;padding:9px}
+.support .bar a:hover{text-decoration:underline}
+#caseIntro{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:34px 0 23px}
+#caseIntro h1{font-size:clamp(30px,3.45vw,43px);letter-spacing:-.045em;line-height:1.14;font-weight:770}
+#caseIntro p{color:var(--soft);font-size:16px;line-height:1.55;margin-top:10px}
+#copyLesson{flex:none}
+#workbench,#finishCase{background:#fff;border:1px solid var(--line);border-radius:23px;padding:0 23px 23px;box-shadow:0 6px 16px rgba(15,44,39,.04)}
+.caseMeter,.ticketBar,#bridge,#links,.support summary{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.caseMeter{min-height:70px}
+.caseMeter>div{display:flex;align-items:center;gap:10px}
+#position{font:650 14px/1.2 ui-monospace,monospace;color:var(--green);background:#e7f3eb;border-radius:8px;padding:7px 10px;white-space:nowrap}
+#issue{font-size:15px;line-height:1.25}
+#meter{list-style:none;display:flex;gap:4px;padding:0;margin:0 0 0 auto}
+#meter li{height:5px;flex:1;min-width:21px;background:#e5ede9;border-radius:3px}
+#meter li.current{background:var(--orange)}
+#meter li.past{background:var(--green)}
+#clue{padding:7px 12px;min-height:37px;font-size:14px;border-radius:9px;white-space:nowrap}
+#screen,#finishCase,.tray{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#screen{grid-template-columns:1fr 1.09fr;align-items:stretch}
+.receipt{background:#113f36;color:#fcfffa;border-radius:17px;position:relative;overflow:hidden;padding:23px 25px 22px}
+.ticketBar{color:#d7ebe3;font-size:14px}
+.ticketBar>span:first-child{display:flex;align-items:center;gap:10px}
+.ticketBar i{width:9px;height:9px;border-radius:50%;display:inline-block;background:#ffae81;box-shadow:0 0 0 4px #ffffff12}
+#ref{font:600 14px/1.4 ui-monospace,monospace;letter-spacing:.03em}
+#question{margin:18px 0 9px;letter-spacing:-.027em;font-size:clamp(21px,2.2vw,28px);line-height:1.32}
+#briefing{font-size:15px;color:#d1e6dd;line-height:1.6}
+.slit{margin:20px -28px;border-bottom:1px dashed #659183;position:relative}
+.slit:after,.slit:before{content:"";width:21px;height:21px;border-radius:50%;background:white;position:absolute;left:-8px;top:-10px}
+.slit:after{left:auto;right:-8px}
+#records,#notes{list-style:none;padding:0;margin:0}
+#records{display:grid;gap:12px}
+#records li{display:grid;align-items:baseline;grid-template-columns:5ch auto 1fr;gap:14px;font-size:15px}
+#records time{font:500 14px ui-monospace,monospace;color:#b7dfcb}
+#records b{display:inline-block;font:650 14px ui-monospace,monospace;color:#ffcdad;min-width:2.2ch}
+#records span{color:#d7ebe3;display:flex;gap:7px;align-items:baseline;font-size:14px}
+#records em{font-style:normal;font-weight:600;line-height:1.4}
+.support:lang(en) #records li{grid-template-columns:5ch 6.25em 1fr;gap:10px}
+#response{padding:6px 0;display:flex;flex-direction:column}
+#choose{font-size:20px;line-height:1.3;letter-spacing:-.025em;margin:0 0 15px}
+#choices{display:grid;gap:10px;flex:1;grid-template-rows:repeat(3,1fr)}
+#choices button{background:#fff;justify-content:flex-start;text-align:left;color:#1d3732;border:1.5px solid #d4dfda;border-radius:13px;padding:14px 16px;line-height:1.55;gap:13px;font-size:16px;font-weight:500}
+#choices b{min-width:32px;height:32px;background:#eef2ee;font-size:14px;font-weight:680;display:grid;place-items:center;border-radius:9px;color:#3b554d}
+@media (hover:hover){#choices button:not(:disabled):hover{border-color:var(--green);background:#f3faf5}}
+#choices button:disabled{opacity:.84;cursor:default}
+#choices button.mistake{background:#fff4eb;border-color:#eb966b;opacity:1}
+#choices button.mistake b{color:#812e0b;background:#ffd5bd}
+#choices button.right{border-color:#188160;background:#e6f7ef;opacity:1}
+#choices button.right b{background:var(--green);color:white}
+#message{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;color:#803507;font-size:15px;line-height:1.52}
+#message.good{color:var(--green)}
+#nextTicket{white-space:nowrap;flex:none}
+#bridge{flex-wrap:wrap;padding:18px 0;justify-content:flex-start;gap:8px;font-size:14px}
+#bridge a{font-weight:625}
+#bridge .fine{margin-left:auto}
+#finishCase{padding:24px;align-items:stretch}
+#outcome{background:var(--dark);padding:25px;border-radius:16px;color:white}
+#outcome h2{font-size:34px;line-height:1.28;letter-spacing:-.04em;margin:10px 0}
+#outcome p{color:#d0ebe0;font-size:15px}
+#outcome .row{margin-top:24px}
+#outcome .primary{background:#ffb784;color:#35251a}
+#outcome .quiet{background:none;border-color:#c1cec9}
+#outcome .quiet:hover{background:#285b51}
+#reviewBox h3,.tray h3{font-size:19px;margin:0 0 10px}
+#notes li{display:grid;grid-template-columns:1fr auto;gap:3px 10px;border-top:1px solid var(--line);padding:9px 0}
+#notes strong,#notes p{font-size:14px}
+#notes span{font-size:13px;color:#943f12}
+#notes span.ok{color:var(--green)}
+#notes p{grid-column:1/-1;color:var(--soft)}
+#slips,#groupResults{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px}
+#slips p{flex:1;min-width:220px;font-size:14px;color:var(--soft)}
+.support details{border-top:1px solid #ccd9d0}
+.support summary{cursor:pointer;font-weight:700;min-height:62px;padding:12px 2px}
+.support summary::-webkit-details-marker{display:none}
+.support summary span:nth-child(2){font-weight:400;color:var(--soft);font-size:14px;margin-left:auto}
+.support summary:after{content:"+";font-size:20px;color:var(--green)}
+.support details[open] summary:after{content:"−"}
+.tray{padding:23px;margin-bottom:24px;border-radius:15px;background:#fff;border:1px solid var(--line);gap:24px 40px}
+.tray p{font-size:15px;line-height:1.6;margin:0 0 13px}
+.tray .fine,.tray p:last-child{margin:12px 0 0}
+.tray label{display:block;font-weight:680;font-size:18px;line-height:1.3;margin-bottom:10px}
+#codes{display:block;width:100%;font:14px/1.5 ui-monospace,monospace;background:#f5f8f5;border:1px solid #c3d2c7;border-radius:10px;resize:vertical;padding:9px;overflow-wrap:anywhere;margin:10px 0}
+#groupResults li{line-height:1.55;margin-bottom:8px}
+#groupResults ul{padding-left:20px}
+#workWith,#coach,#message{scroll-margin-top:20px}
+#reasons{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:15px;gap:5px}
+#reasons button{padding:7px 12px;min-height:38px}
+#reasons [aria-pressed=true]{background:var(--pale);color:var(--green)}
+#requestText{white-space:pre-line}
+#links{padding-top:17px;border-top:1px solid #ccd9d0;justify-content:flex-start;flex-wrap:wrap}
+#links a:last-child{margin-left:auto}
+@media(max-width:1050px){
+ .support .wrap{width:calc(100% - 46px)}
+ #caseIntro h1{font-size:32px}
+ #workbench{padding:0 18px 18px}
+ #screen,.tray{gap:18px}
+ .receipt{padding:19px}
+ #records li{gap:11px}
+ #choices button{font-size:15px;padding:12px}
+}
+@media(max-width:860px){
+ .support .wrap{width:min(640px,calc(100% - 32px))}
+ .support .bar{min-height:62px}
+ .support .brand{font-size:19px;gap:6px}
+ .support .brand svg{width:32px;height:32px}
+ #caseIntro{padding:23px 0 17px}
+ #caseIntro p{font-size:15px}
+ #caseIntro h1{font-size:28px}
+ #copyLesson{display:none}
+ #screen,#finishCase,.tray{grid-template-columns:1fr;gap:16px}
+ #message{gap:10px;flex-wrap:wrap;font-size:14px;margin-top:14px}
+ #bridge .fine{margin:0;flex-basis:100%}
+ #reviewBox h3,.tray h3{font-size:17px}
+ .tray{padding:18px 15px}
+ #finishCase{padding:15px}
+ .caseMeter{min-height:58px}
+ #response{padding:0}
+ #choose{font-size:18px;margin-bottom:10px}
+ #choices button{min-height:62px}
+ #choices{gap:8px;grid-template-rows:auto}
+ #slips p{min-width:100%}
+}
+@media(max-width:520px){
+ .support .wrap{width:calc(100% - 24px)}
+ .support .bar .row{gap:0}
+ .support .brand{font-size:18px;letter-spacing:-.65px}
+ .support .brand small{display:none}
+ .support .brand svg{width:30px;height:30px}
+ .support .bar a{font-size:13px;padding:8px 6px}
+ #caseIntro{padding:16px 2px 13px}
+ #caseIntro h1{font-size:24px;line-height:1.23}
+ #caseIntro p{font-size:14px;margin-top:7px}
+ #workbench{padding:0 12px 14px;border-radius:18px}
+ .caseMeter{min-height:51px;gap:8px}
+ #position{font-size:12px;padding:6px 9px}
+ #issue{font-size:14px}
+ #clue{padding:5px 8px;min-height:35px;border:0;font-size:13px;color:var(--green)}
+ #meter{gap:3px}
+ #meter li{min-width:13px}
+ .receipt{border-radius:13px;padding:14px}
+ #screen{gap:14px}
+ #question{margin:10px 0 6px;font-size:19px}
+ #briefing{font-size:14px;line-height:1.5}
+ #records{gap:8px}
+ #records li{font-size:14px;gap:10px}
+ #records span,#records time,#records b,.ticketBar{font-size:13px}
+ .support:lang(en) #records li{grid-template-columns:5ch 5.8em 1fr;gap:8px}
+ .slit{margin:13px -19px}
+ #choose{font-size:17px;margin:0 0 8px}
+ #choices button{min-height:54px;font-size:15px;line-height:1.48;gap:10px;padding:10px 11px}
+ #choices b{min-width:27px;height:27px;font-size:13px}
+ #bridge{font-size:13px;gap:4px}
+ .support summary{font-size:15px;gap:8px}
+ .support summary span:nth-child(2){font-size:12px}
+ #outcome{padding:17px}
+ #outcome h2{font-size:28px}
+ #notes li{grid-template-columns:1fr}
+ #slips button{font-size:13px;padding:10px}
+ #reasons button{font-size:13px}
+ .tray .row{gap:7px}
+}
+@media(max-width:365px){
+ #meter,.support summary span:nth-child(2){display:none}
+ #caseIntro h1{font-size:22px}
+ .support .brand{font-size:17px;gap:5px}
+ .support .bar a{padding:7px 4px}
+ #reasons button{padding:6px}
+ #records li{gap:6px}
+ #records em{font-size:13px}
+ .support:lang(en) #records li{grid-template-columns:5ch 5.7em 1fr;gap:5px}
+ #choices button{font-size:14px}
+}
+</style></head>
+<body class="support">
+<header class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#125e4a"/><circle cx="15" cy="15" r="8" fill="#ff986c"/><path d="M14 13l17 7-7 3 5 6-3 2-5-6-3 6z" fill="white" stroke="#125e4a" stroke-width="1.1" stroke-linejoin="round"/></svg>ClickDrill <small>点练</small></div>
+ <nav class="row"><a id="toCoach" href="#coach" data-zh="带练" data-en="Trainer"></a><a id="toWork" href="#workWith" data-zh="联系" data-en="Contact"></a><a href="https://wang-builds.github.io/clickdrill/support-zh.html" target="_blank" rel="noreferrer noopener">中文</a></nav>
+</header>
+<main class="wrap">
+ <section id="caseIntro">
+ <div>
+  <h1>Refund issued. Is the parcel still coming?</h1>
+  <p>Four fictional tickets. Read the dispatch logs, choose a reply and try again if you miss a detail.</p>
+ </div>
+ <button type="button" id="copyLesson" class="quiet" data-zh="复制练习链接" data-en="Copy practice link"></button>
+</section>
+<section id="workbench" aria-live="off">
+ <div class="caseMeter">
+  <div><span id="position"></span> <strong id="issue"></strong></div>
+  <ol id="meter" aria-hidden="true"></ol>
+  <button id="clue" class="quiet" data-zh="看提示" data-en="Hint"></button>
+ </div>
+ <div id="screen">
+  <section class="receipt">
+   <div class="ticketBar"><span><i></i><span data-zh="客户来电" data-en="Incoming call"></span></span><span id="ref"></span></div>
+   <h2 tabindex="-1" id="question"></h2>
+   <p id="briefing"></p>
+   <div class="slit" aria-hidden="true"></div>
+   <ol id="records"></ol>
+  </section>
+  <section id="response">
+   <h2 id="choose" data-zh="你会怎么回答？" data-en="What would you say?"></h2>
+   <div id="choices" role="group" aria-labelledby="choose"></div>
+  </section>
+ </div>
+ <section id="message" hidden>
+  <p role="status" id="explain" tabindex="-1"></p>
+  <button id="nextTicket" class="primary" hidden></button>
+ </section>
+</section>
+<section id="finishCase" hidden>
+ <div id="outcome">
+  <p id="roundLabel"></p>
+  <h2 id="score" tabindex="-1"></h2>
+  <p id="concept"></p>
+  <div class="row"><button class="primary" id="again"></button><button id="startOver" class="quiet" data-zh="重新练四单" data-en="Start over"></button></div>
+ </div>
+ <div id="reviewBox"><h3 data-zh="逐单复盘" data-en="Review the calls"></h3><ol id="notes"></ol></div>
+ <div class="row" id="slips">
+  <p data-zh="回条只记录本轮随机编号、版本、误选次数和提示使用情况。是否交给讲师，由你决定。" data-en="A return contains random attempt and version IDs, misses and hints. You choose whether to share it with your trainer."></p>
+  <button id="slip" class="quiet"></button>
+  <button id="localReport" class="quiet" data-zh="保存复盘" data-en="Save report"></button>
+ </div>
+</section>
+<div id="bridge">
+ <span data-zh="下一步" data-en="Field exercise"></span>
+ <a id="deskLink" target="_blank" rel="noopener noreferrer" href="https://wang-builds.github.io/portfolio/work/#support/T-83" data-zh="去模拟售后台查这笔拆包单 ↗" data-en="Check T-83 at the demo desk (Chinese) ↗"></a>
+ <span class="fine" data-zh="虚构订单 · 无真实交易 · 练习记录仅在本页" data-en="Fictional orders · No live transactions · Local results"></span>
+</div>
+<details id="coach">
+ <summary><span data-zh="带新人练这四单" data-en="Run a team session"></span><span data-zh="发练习、收回条、单独补练" data-en="Assign, review & retry"></span></summary>
+ <div class="tray">
+  <div>
+   <h3 data-zh="先让新人自己回一次" data-en="Let the learner answer first"></h3>
+   <p data-zh="把练习链接发给同事。第一轮不提示，请对方说清每件包裹的去向，再自愿交回一行回条码。" data-en="Share the exercise. Ask for a first pass without hints. Have each learner explain what happened to each parcel. A return code is optional."></p>
+   <div class="row"><button class="primary" id="assign" data-zh="复制带练说明" data-en="Copy assignment"></button><a class="btn quiet" id="kit" href="./support-kit-en.zip" download data-zh="讲师包 ZIP ↓" data-en="Trainer kit ZIP ↓"></a></div>
+   <p class="fine" data-zh="包内含本页、讲师说明、可修改任务和标注的截图项目、点练编辑器。截图版保留点选与复盘，逐项答疑仅在本页提供。" data-en="The kit includes this page, teaching notes, a screenshot project with editable prompts and targets, and the editor. Per-answer feedback is specific to this page."></p>
+  </div>
+  <div id="collectBox">
+   <label for="codes" data-zh="汇总首轮回条" data-en="Review first rounds"></label>
+   <p data-zh="每行一个 CD1 回条码，最多 200 行。只统计本练习同语言、同版本的轮次，不统计人数。" data-en="One CD1 code per line, up to 200. Counts attempts for this exact language and version, not people."></p>
+   <textarea rows="3" spellcheck="false" id="codes" autocomplete="off" autocapitalize="off" placeholder="CD1/…"></textarea>
+   <div class="row"><button id="analyse" class="primary" data-zh="查看复盘" data-en="Review"></button><button id="useMine" class="quiet" hidden data-zh="加上我这轮" data-en="Add my attempt"></button><button id="clearCodes" data-zh="清空" data-en="Clear"></button></div>
+   <p class="fine" data-zh="关闭或刷新前请保存。回条可以改写，只适合教学讨论。" data-en="Save before closing. Returns are editable and intended for practice."></p>
+  </div>
+  <div id="groupResults" hidden></div>
+ </div>
+</details>
+<details id="workWith">
+ <summary><span data-zh="找贺洋做一段培训" data-en="Work with Yang He"></span><span data-zh="试做与岗位联系" data-en="Pilot or job enquiry"></span></summary>
+ <div class="tray">
+  <div>
+   <h3 data-zh="把团队常答错的一句话发给我" data-en="Start with a reply your team gets wrong"></h3>
+   <p data-zh="可以先用一条虚构工单，做一份能在手机练的网页，配讲师说明和一次复测。开工前先约定交付、费用和时间。我也在看软件实施、用户培训与技术支持岗位。" data-en="A paid pilot can start with one fictional ticket, a practice page, trainer notes and a repeat check. We agree on scope, price and timing first. I also welcome software implementation, training and support roles."></p>
+   <p><a href="https://wang-builds.github.io/portfolio/#hire" target="_blank" rel="noopener noreferrer" data-zh="看我的实施和技术支持案例 ↗" data-en="See my implementation and support work ↗"></a></p>
+  </div>
+  <div id="contactCase">
+   <div class="row" id="reasons"><button data-kind="pilot" data-zh="培训试做" data-en="Pilot"></button><button data-kind="job" data-zh="岗位" data-en="Job"></button><button data-kind="feedback" data-zh="试用反馈" data-en="Feedback"></button></div>
+   <p id="requestText"></p>
+   <div class="row"><a class="btn primary" id="compose" data-zh="打开邮件草稿" data-en="Open email draft"></a><button id="copyBrief" class="quiet" data-zh="复制联系说明" data-en="Copy brief"></button></div>
+   <p class="fine"><span id="contactAddress"></span><br><span data-zh="由你确认后发送。请不要发姓名、原始订单或客户资料。草稿不会带上任何成绩或回条。" data-en="You send it yourself. Leave out names, real orders and client data. No scores or returns are included."></span></p>
+  </div>
+ </div>
+</details>
+<footer id="links"><a href="https://wang-builds.github.io/clickdrill/#en" data-zh="用点练制作截图练习" data-en="Make a screenshot drill" target="_blank" rel="noreferrer noopener"></a><a id="feedback" href="#workWith" data-zh="反馈一道题" data-en="Send feedback"></a><a href="https://github.com/wang-builds/clickdrill" rel="noreferrer noopener" target="_blank">GitHub</a></footer>
+
+</main>
+<noscript>请在启用 JavaScript 的浏览器里打开。 Open with JavaScript enabled.</noscript>
+<script type="application/json" id="content">{"lang":"en","lessonId":"d11c20261229000000000002","title":"Refund issued. Is the parcel still coming?","summary":"Four fictional tickets. Read the dispatch logs, choose a reply and try again if you miss a detail.","steps":[{"ticket":"T-83","name":"Split shipment","prompt":"“I got my refund. Did you stop both parcels?”","intro":"One order, two parcels. The refund went through at 10:03. A stop request followed at 10:04.","rows":[["10:05","Depot","P4","Dispatched"],["10:06","Depot","P3","Stop confirmed"],["10:09","Carrier","P4","Collected by driver"]],"hint":"Check the IDs. Which parcel did the driver collect?","answers":[["You were refunded and the depot got our request, so neither parcel will arrive.","The refund tells us about the payment. Check the pickup scan for P4."],["We stopped P3. I’ll request a hold on P4 with the carrier and update you by 10:30.","P3 was stopped at the depot. P4 is with the carrier. You can promise a follow-up while you wait for their reply."],["The driver collected your order at 10:09. Please refuse both parcels on arrival.","The pickup scan only covers P4. P3 has a separate stop confirmation."]],"key":1,"rule":"Account for each parcel separately."},{"ticket":"T-84","name":"Conflicting scans","prompt":"“The depot stopped it. Why is tracking moving?”","intro":"A different order has one parcel. The customer has a refund and needs a shipping update.","rows":[["10:04","System","P5","Stop requested"],["10:06","Depot","P5","Stop confirmed"],["10:09","Carrier","P5","Collected by driver"]],"hint":"Same parcel, conflicting scans. Do we know its current location?","answers":[["The logs disagree. I’ll check with both teams and request a hold now.","Verify the parcel ID and physical handoff. Keep the reference number and set a time to follow up."],["The depot confirmed a stop. The last scan must be a mistake, so we can ignore it.","There is no evidence of an incorrect scan. A delay could cost you the chance to request a hold."],["I’ll use the more recent scan. The parcel is definitely on its way to you.","An update may arrive late. Both records need checking."]],"key":0,"rule":"Check conflicting records while taking action."},{"ticket":"T-85","name":"Missing records","prompt":"“No tracking yet. It never shipped, right?”","intro":"A stop was requested earlier. You just checked the depot and the carrier.","rows":[["10:04","System","P6","Stop requested"],["10:12","Depot","P6","No reply on file"],["10:12","Carrier","P6","No pickup scan"]],"hint":"Think about what an empty log proves. Who has the handoff sheet?","answers":[["You’re right. I checked both systems. With no pickup scan, it’s still at the depot.","Scans can arrive late. The depot has yet to confirm the location."],["I’ll repeat the stop request a few times to be sure.","Repeated requests still leave you without a reply. Check the handoff sheet."],["I can’t confirm yet. I’ll check the handoff sheet and scans, then call by 10:30.","State what you know, what you will check and when you will follow up. Keep the ticket open."]],"key":2,"rule":"When records are missing, give a next step and a time."},{"ticket":"T-86","name":"A new update","prompt":"“The driver picked it up. Did the hold work?”","intro":"Another refunded order. Check the latest message from the carrier.","rows":[["13:10","Carrier","P7","Collected by driver"],["13:18","Support","P7","Hold requested"],["15:05","Carrier","P7","Stopped. Returning to depot"]],"hint":"A request, a successful hold and a depot receipt are separate events.","answers":[["Once the driver collects it, we can only wait for delivery.","This time you have a new record. The carrier confirmed the hold."],["The carrier stopped it. It’s on the way back, with no depot receipt yet.","Update your reply when new evidence arrives. The carrier confirmed a hold, and depot receipt is still pending."],["Yes, the 15:05 confirmation shows the depot already received your parcel.","The carrier says the parcel is on its way back. The depot has yet to acknowledge it."]],"key":1,"rule":"Report the last confirmed step when new evidence arrives."}]}</script>
+<script>// Shared by the editor's preview and the self-contained learner file.
+const DrillCore = (() => {
+  'use strict';
+
+  const limit = 20;
+  const tolerance = 4 * Number.EPSILON;
+  const unit = n => Number.isFinite(n) && n >= 0 && n <= 1;
+
+  function valid(rect) {
+    return !!rect && unit(rect.x) && unit(rect.y) &&
+      unit(rect.w) && rect.w > 0 && unit(rect.h) && rect.h > 0 &&
+      rect.x + rect.w <= 1 + tolerance && rect.y + rect.h <= 1 + tolerance;
+  }
+
+  // The screen and the hotspot may be normalized in different operations.
+  // Include the four edges, allowing only arithmetic rounding at those edges.
+  function hit(rect, x, y) {
+    return valid(rect) && unit(x) && unit(y) &&
+      x >= rect.x - tolerance && x <= rect.x + rect.w + tolerance &&
+      y >= rect.y - tolerance && y <= rect.y + rect.h + tolerance;
+  }
+
+  // Keep author-supplied labels on one line. Never serialize a step object,
+  // its hint, image, click coordinates or other metadata into a report.
+  function label(value) {
+    if (typeof value !== 'string') return '';
+    return value.replace(/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]+/g, ' ').trim();
+  }
+
+  function start(steps, mode = 'test', indices) {
+    if (!Array.isArray(steps)) throw new TypeError('Expected a list of steps.');
+    if (!['guide', 'test', 'retry'].includes(mode)) throw new RangeError('Unknown practice mode.');
+    if (indices === undefined) indices = Array.from(steps.keys());
+    if (!Array.isArray(indices)) throw new TypeError('Expected a list of step indices.');
+    const seen = new Set();
+    // Snapshot targets and order. A later edit or retry cannot change this run.
+    const order = Array.from(indices, index => {
+      if (!Number.isInteger(index) || index < 0 || index >= steps.length || seen.has(index)) {
+        throw new RangeError('Invalid or repeated step index.');
+      }
+      seen.add(index);
+      const step = steps[index];
+      if (!valid(step?.target)) throw new RangeError('Invalid target at step ' + (index + 1));
+      const {x, y, w, h} = step.target;
+      return {index, prompt: label(step.prompt), target: {x, y, w, h}};
+    });
+
+    const records = [];
+    let points = [];
+    let misses = 0;
+    let hinted = false;
+    const current = () => order[records.length];
+
+    function hint() {
+      if (!current()) return false;
+      hinted = true;
+      return true;
+    }
+
+    function attempt(x, y) {
+      const step = current();
+      if (!step || !unit(x) || !unit(y)) return false;
+      if (!hit(step.target, x, y)) {
+        misses++;
+        if (points.length < limit) points.push({x, y});
+        return false;
+      }
+      const first = mode !== 'guide' && !hinted && misses === 0;
+      records.push({index: step.index, misses, hinted, first, points});
+      points = [];
+      misses = 0;
+      hinted = false;
+      return true;
+    }
+
+    function results() {
+      return records.map(r => ({...r, points: r.points.map(p => ({...p}))}));
+    }
+
+    function retry() {
+      return records.filter(r => r.misses > 0 || r.hinted).map(r => r.index);
+    }
+
+    function report(title, source, lang = 'zh') {
+      const en = lang === 'en';
+      const t = (zh, english) => en ? english : zh;
+      const names = {
+        guide: t('跟练', 'Guided practice'),
+        test: t('独立练习', 'Independent practice'),
+        retry: t('重练', 'Retry')
+      };
+      const yes = t('是', 'Yes'), no = t('否', 'No');
+      const lines = [
+        label(title) || t('未命名练习', 'Untitled practice'),
+        names[mode] + ' · ' + t('本轮完成 ', 'Completed this round ') + records.length + ' / ' + order.length,
+        t('本记录仅供练习复盘，不能作为能力认证。', 'Practice review only. This is not a certification.')
+      ];
+      if (mode === 'guide') {
+        lines.push(t('跟练时已显示目标，不计独立首击。', 'Targets were visible. Independent first attempts were not assessed.'));
+      }
+      records.forEach((r, i) => {
+        const name = label(source?.[r.index]?.prompt) || order[i].prompt;
+        const first = mode === 'guide' ? t('未评估', 'Not assessed') : r.first ? yes : no;
+        lines.push('', t('第 ' + (r.index + 1) + ' 步', 'Step ' + (r.index + 1)) + (name ? ' · ' + name : ''),
+          t('独立首击命中 ', 'First hit without hints ') + first +
+          t(' · 点错 ', ' · Misses ') + r.misses + t(' 次 · 主动查看提示 ', ' · Hint requested ') + (r.hinted ? yes : no));
+      });
+      return lines.join('\n') + '\n';
+    }
+
+    return Object.freeze({
+      mode,
+      get index() { return current()?.index ?? -1; },
+      get done() { return records.length === order.length; },
+      get progress() { return records.length; },
+      get total() { return order.length; },
+      get hinted() { return hinted; },
+      hint, attempt, results, retry, report
+    });
+  }
+
+  return Object.freeze({hit, start});
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = DrillCore;
+
+;
+// Optional, anonymous practice returns. IDs distinguish versions and attempts,
+// not people. A JSON return is editable and cannot prove who completed a drill.
+const DrillReturns = (() => {
+  'use strict';
+  const schema = 'clickdrill-return-1';
+  const attempts = new WeakMap();
+  const validId = value => typeof value === 'string' && /^[0-9a-f]{24}$/i.test(value);
+  const size = n => Number.isInteger(n) && n >= 1 && n <= 24;
+  const validAnswer = a => Number.isInteger(a.misses) && a.misses >= 0 &&
+    a.misses <= 1000000 && typeof a.hinted === 'boolean';
+
+  function id() {
+    const bytes = globalThis.crypto.getRandomValues(new Uint8Array(12));
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function create(lessonId, session) {
+    if (!validId(lessonId)) throw new TypeError('Invalid lesson ID.');
+    if (session?.mode !== 'test' || session.done !== true || !size(session.total)) {
+      throw new RangeError('Finish an independent challenge first.');
+    }
+    const rows = session.results();
+    if (!Array.isArray(rows) || rows.length !== session.total) {
+      throw new RangeError('Incomplete challenge results.');
+    }
+    const answers = new Array(rows.length);
+    for (const row of rows) {
+      const i = row?.index;
+      if (!Number.isInteger(i) || i < 0 || i >= answers.length || answers[i] || !validAnswer(row)) {
+        throw new RangeError('Invalid challenge result.');
+      }
+      answers[i] = {misses: row.misses, hinted: row.hinted};
+    }
+    // Two downloads from the same challenge count once, even after a retry.
+    if (!attempts.has(session)) attempts.set(session, id());
+    return {schema, lessonId, attemptId: attempts.get(session), answers};
+  }
+
+  function exact(value, fields) {
+    return !!value && typeof value === 'object' && !Array.isArray(value) &&
+      Object.keys(value).length === fields.length &&
+      fields.every(key => Object.prototype.hasOwnProperty.call(value, key));
+  }
+
+  // Validate a whole JSON record before incrementing any step or using its ID.
+  function validRecord(r) {
+    if (!exact(r, ['schema', 'lessonId', 'attemptId', 'answers']) ||
+        r.schema !== schema || !validId(r.lessonId) || !validId(r.attemptId) ||
+        !Array.isArray(r.answers) || !size(r.answers.length)) return false;
+    for (const a of r.answers) {
+      if (!exact(a, ['misses', 'hinted']) || !validAnswer(a)) return false;
+    }
+    return true;
+  }
+
+  function aggregate(lessonId, count, records) {
+    if (!validId(lessonId)) throw new TypeError('Invalid lesson ID.');
+    if (!size(count)) throw new RangeError('Expected 1 to 24 steps.');
+    if (!Array.isArray(records)) throw new TypeError('Expected a list of returns.');
+    const steps = Array.from({length: count}, () => ({first: 0, misses: 0, hints: 0, needsHelp: 0}));
+    const summary = {accepted: 0, duplicate: 0, invalid: 0, other: 0, steps};
+    const seen = new Set();
+    for (const r of records) {
+      if (!validRecord(r)) { summary.invalid++; continue; }
+      if (r.lessonId.toLowerCase() !== lessonId.toLowerCase()) { summary.other++; continue; }
+      if (r.answers.length !== count) { summary.invalid++; continue; }
+      const key = r.attemptId.toLowerCase();
+      if (seen.has(key)) { summary.duplicate++; continue; }
+      seen.add(key);
+      summary.accepted++;
+      for (let i = 0; i < count; i++) {
+        const a = r.answers[i], s = steps[i];
+        s.misses += a.misses;
+        if (a.hinted) s.hints++;
+        if (a.hinted || a.misses > 0) s.needsHelp++;
+        else s.first++;
+      }
+    }
+    return summary;
+  }
+  // A plain text representation of the same return, suitable for a chat.
+  // It contains neither an answer key nor a link, and requires no lookup.
+  function toCode(value) {
+    if (!validRecord(value)) throw new TypeError('Invalid return');
+    const marks = value.answers.map(a => String(a.misses) + (a.hinted ? 'h' : ''));
+    return ['CD1', value.lessonId, value.attemptId, marks.join('.')].join('/');
+  }
+
+  function fromCode(line) {
+    if (typeof line !== 'string' || line.length > 300) return null;
+    const parts = line.trim().split('/');
+    if (parts.length !== 4 || parts[0] !== 'CD1') return null;
+    const [,lessonId,attemptId,body] = parts;
+    const answers = body.split('.').map(part => {
+      if (!/^(0|[1-9]\d{0,6})h?$/.test(part)) return null;
+      return {misses: parseInt(part, 10), hinted: part.endsWith('h')};
+    });
+    const record = {schema, lessonId, attemptId, answers};
+    return validRecord(record) ? record : null;
+  }
+  return Object.freeze({id, create, aggregate, toCode, fromCode});
+})();
+
+if (typeof module !== 'undefined' && module.exports) module.exports = DrillReturns;
+
+;
+'use strict';
+const el=id=>document.getElementById(id);
+let lang=location.hash.startsWith('#en')?'en':location.hash.startsWith('#zh')?'zh':navigator.language.toLowerCase().startsWith('zh')?'zh':'en';
+const tx=(zh,en)=>lang==='zh'?zh:en;
+const tag=(name,cls='',body='')=>{
+ const item=document.createElement(name);
+ if(cls)item.className=cls;
+ if(body)item.textContent=body;
+ return item;
+};
+function action(label,fn,cls='quiet'){
+ const btn=tag('button',cls,label);
+ btn.type='button';btn.onclick=fn;return btn;
+}
+const percent=n=>(n*100)+'%';
+const place=(item,r)=>Object.assign(item.style,{left:percent(r.x),top:percent(r.y),width:percent(r.w),height:percent(r.h)});
+const clamp=(v,low=0,high=1)=>Math.max(low,Math.min(high,v));
+function at(event,area){
+ const r=area.getBoundingClientRect();
+ return {x:clamp((event.clientX-r.left)/r.width),y:clamp((event.clientY-r.top)/r.height)};
+}
+function saveFile(name,content,type){
+ const link=tag('a'),url=URL.createObjectURL(new Blob([content],{type}));
+ link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+// Copy only on request. Always offer a manual selection on blocked clipboards.
+async function copyText(btn,value,description){
+ const prev=btn.textContent;
+ if(btn.disabled)return;
+ document.querySelectorAll('.manualCopy').forEach(item=>item.remove());
+ btn.disabled=true;
+ try{
+  await navigator.clipboard.writeText(value);
+  btn.textContent=tx('已复制 ✓','Copied ✓');
+  setTimeout(()=>{btn.textContent=prev;btn.disabled=false},1800);
+ }catch{
+  btn.disabled=false;
+  const field=tag('textarea','manualCopy');
+  field.value=value;field.readOnly=true;field.rows=3;
+  field.setAttribute('aria-label',description);
+  btn.after(field);field.focus();field.select();field.setSelectionRange(0,value.length);
+ }
+}
+function labels(){
+ document.documentElement.lang=tx('zh-CN','en');
+ document.querySelectorAll('[data-zh]').forEach(item=>{item.textContent=item.dataset[lang]});
+}
+function picture(step,cls=''){
+ const holder=tag('div','picture '+cls),img=tag('img');
+ img.alt=tx('练习截图','Practice screenshot');img.draggable=false;img.src=step.image;
+ holder.append(img);return holder;
+}
+function rect(holder,target,cls='target'){
+ const overlay=tag('span',cls);
+ place(overlay,target);holder.append(overlay);return overlay;
+}
+function dot(holder,p,cls='miss'){
+ const pin=tag('span',cls,'×');
+ Object.assign(pin.style,{left:percent(p.x),top:percent(p.y)});
+ pin.setAttribute('aria-hidden','true');holder.append(pin);return pin;
+}
+function startPlayer(container,lesson,initial='guide'){
+ const {title,steps}=lesson;
+ let session,retryList=null,baseline=null,zoom=false,focusPoint={x:.5,y:.5};
+ const root=tag('section','trainer');
+ container.replaceChildren(root);
+ function begin(mode,indices){
+  if(mode!=='retry'){baseline=null;retryList=null}
+  session=DrillCore.start(steps,mode,indices);
+  zoom=false;render();
+ }
+ const modeName=mode=>mode==='guide'?tx('跟着练','Learn'):mode==='test'?tx('独立挑战','Challenge'):tx('重练错题','Retry');
+ function render(){
+  focusPoint={x:.5,y:.5};
+  const bar=tag('div','pbar');
+  const label=tag('div','row lessonName');
+  const icon=tag('span','mark');icon.setAttribute('aria-hidden','true');
+  label.append(icon,tag('h2','',title));
+  const modes=tag('div','switch');
+  for(const mode of ['guide','test']){
+   const btn=action(modeName(mode),()=>{
+    if(mode===session.mode&&!session.done)return;
+    if(!session.done&&session.progress&&!confirm(tx('切换后会重新开始本轮，继续吗？','Switch and restart this round?')))return;
+    begin(mode);
+   },'');
+   btn.setAttribute('aria-pressed',String(mode===session.mode));btn.dataset.mode=mode;modes.append(btn);
+  }
+  bar.append(label,modes);root.replaceChildren(bar);
+  if(session.done){finish();return}
+  const card=tag('div','activity'),aside=tag('div','brief');
+  const count=tag('div','counter');
+  count.append(tag('span','',modeName(session.mode)),tag('b','',String(session.progress+1).padStart(2,'0')+' / '+String(session.total).padStart(2,'0')));
+  const progress=tag('div','progress');
+  for(let i=0;i<session.total;i++)progress.append(tag('i',i<session.progress?'past':i===session.progress?'current':''));
+  const step=steps[session.index];
+  const task=tag('h3','task',step.prompt);task.tabIndex=-1;task.setAttribute('aria-live','polite');
+  const guide=session.mode==='guide';
+  const details=tag('div','status');
+  details.setAttribute('role','status');
+  const hint=tag('p','hint');
+  const tools=tag('div','row ptools');
+  const viewport=tag('div','view'),board=picture(step,'board');
+  board.tabIndex=0;board.setAttribute('role','button');
+  board.setAttribute('aria-label',tx('点击截图操作。也可用方向键移动光标，回车确认。','Click the screenshot or move the cursor with arrow keys and press Enter.'));
+  viewport.append(board);
+  const showHint=()=>{
+   if(!guide)session.hint();
+   hint.textContent=step.hint||tx('点截图中框出的区域。','Select the outlined area.');
+   if(!board.querySelector('.target'))rect(board,step.target);
+  };
+  if(guide)showHint();
+  else{
+   hint.textContent=tx('自己找出操作位置。查看提示会记入本轮。','Find the control yourself. Using a hint counts as assisted.');
+   const tip=action(tx('看提示','Hint'),()=>{showHint();tip.disabled=true;tip.textContent=tx('已提示','Assisted')},'darkbtn');
+   tip.dataset.hint='';tools.append(tip);
+  }
+  const zoomBtn=action('',()=>{zoom=!zoom;fit()},'darkbtn');
+  function fit(){
+   viewport.classList.toggle('zoom',zoom);zoomBtn.textContent=zoom?tx('适应画面','Fit'):tx('放大截图','Zoom');
+   zoomBtn.setAttribute('aria-pressed',String(zoom));
+  }
+  fit();
+  tools.append(zoomBtn,action(tx('重来','Restart'),()=>{
+   if(session.progress&&!confirm(tx('本轮进度会清空，重新开始吗？','Reset this round?')))return;
+   begin(session.mode,session.mode==='retry'?retryList:undefined);
+  },'darkbtn'));
+  aside.append(count,progress,task,hint,details,tools);
+  card.append(aside,viewport);root.append(card);
+  let misses=0;
+  function submit(p,key=false){
+   if(!root.contains(board)||session.done)return;
+   if(session.attempt(p.x,p.y)){
+    if(session.done){finish()}
+    else render();
+    if(key)root.querySelector('.board,.scoreTitle')?.focus({preventScroll:true});
+    return;
+   }
+   misses++;
+   details.textContent=tx('这里没点对，换个位置试试。','Missed it. Try another spot.')+' × '+misses;
+   board.querySelector('.miss')?.remove();dot(board,p);
+  }
+  board.onclick=e=>{if(e.detail>1)return;submit(at(e,board))};
+  board.onkeydown=e=>{
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)submit(focusPoint,true);return}
+   const move={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+   if(!move)return;
+   e.preventDefault();
+   const scale=e.shiftKey ? .005 : .03;
+   focusPoint.x=clamp(focusPoint.x+move[0]*scale);focusPoint.y=clamp(focusPoint.y+move[1]*scale);
+   board.querySelector('.cursor')?.remove();const pin=dot(board,focusPoint,'cursor');
+   pin.scrollIntoView({block:'nearest',inline:'nearest'});
+  };
+  if(session.progress>0&&bar.getBoundingClientRect().bottom<0)bar.scrollIntoView({block:'start'});
+ }
+ function finish(){
+  const results=session.results(),guide=session.mode==='guide';
+  const retry=session.retry();
+  if(session.mode==='test')baseline={report:session.report(title,steps,lang),results,slip:DrillReturns.create(lesson.lessonId,session)};
+  const section=tag('section','finished');
+  const count=results.filter(r=>r.first).length;
+  const heading=tag('h3','scoreTitle',guide?tx('跟练完成，试试自己来。','Ready to try it on your own?'):
+    (session.mode==='retry'?tx('重练完成','Retry complete'):tx('挑战完成','Challenge complete'))+' · '+tx('独立首击 ','First try ')+count+' / '+results.length);
+  heading.tabIndex=-1;
+  const intro=tag('p','caption',guide?tx('跟练时有位置提示，不计独立成绩。','Guided attempts have visible targets and are unscored.'):tx('第一次点对且没看提示才算独立首击。','First try means one correct click without a hint.'));
+  const controls=tag('div','resultTools row');
+  if(retry.length)controls.append(action(tx('只练错题与提示题','Retry missed & assisted')+' ('+retry.length+')',()=>{retryList=retry;begin('retry',retry)},guide?'quiet':'primary'));
+  controls.append(action(guide?tx('开始独立挑战 →','Start challenge →'):tx('再挑战一次','New challenge'),()=>begin('test'),guide||!retry.length?'primary':'quiet'));
+  controls.append(action(tx('下载本轮记录','Download this round'),()=>saveFile('ClickDrill-'+session.mode+'.txt',session.report(title,steps,lang),'text/plain;charset=utf-8')));
+  if(session.mode==='retry'&&baseline)controls.append(action(tx('下载首次挑战记录','Original challenge report'),()=>saveFile('ClickDrill-test.txt',baseline.report,'text/plain;charset=utf-8')));
+  if(baseline)controls.append(action(tx('下载挑战回条','Save challenge return'),()=>{
+   saveFile('ClickDrill-return-'+baseline.slip.attemptId.slice(-8)+'.json',JSON.stringify(baseline.slip),'application/json');
+  }));
+  if(baseline){
+   const code=DrillReturns.toCode(baseline.slip);
+   const copy=action(tx('复制回条码','Copy return code'),()=>copyText(copy,code,tx('请手动复制回条码','Select and copy this return code')));
+   copy.dataset.copyReturn='';
+   controls.append(copy);
+  }
+  section.append(heading,intro,controls);
+  if(baseline)section.append(tag('p','caption slipText',tx('用手机可把回条码复制给讲师。它与文件相同，只含练习版本、本轮随机编号、各步误点次数和提示使用情况。重练不改原回条。','Send the code or file to your trainer if you wish. Both contain just lesson and attempt IDs, miss counts and hint use. Retries keep the original return.')));
+  const review=tag('div','review'),picks=tag('div','picks'),right=tag('div','reveal');
+  const draw=(result,i)=>{
+   for(const [n,b] of [...picks.children].entries())b.setAttribute('aria-pressed',String(i===n));
+   const step=steps[result.index],preview=picture(step);
+   rect(preview,step.target,'solution');
+   for(const p of result.points)dot(preview,p);
+   right.replaceChildren(preview,tag('p','caption',tx('绿框是正确位置，红叉记录前 20 次误点。','Green marks the target. Red crosses show the first 20 misses.')));
+  };
+  results.forEach((r,i)=>{
+   const b=action('',()=>draw(r,i),'pick');
+   const n=tag('span','number',String(r.index+1).padStart(2,'0'));
+   const body=tag('span','',steps[r.index].prompt);
+   body.append(tag('small','',tx('误点 '+r.misses+' 次','Misses '+r.misses)+(r.hinted?tx(' · 用过提示',' · Hint used'):r.first?tx(' · 独立首击',' · First try'):'')));
+   b.append(n,body);picks.append(b);
+  });
+  draw(results.find(r=>r.misses)||results[0],Math.max(0,results.findIndex(r=>r.misses)));
+  review.append(picks,right);section.append(review);
+  section.append(tag('p','caption',tx('记录含标题、任务文字和本轮表现。分享前请检查文字。没有截图，不会自动发送。','Reports include the title, tasks and attempt counts. Check the text before sharing. No screenshots or automatic sending.')));
+  root.querySelector('.activity')?.remove();root.append(section);
+  if(section.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'});
+ }
+ begin(initial);
+}
+
+;
+// Decision practice. A single exercise with two views: the calls and a trainer's desk.
+// The screenshot project in the kit has the same prompts, answer order and lesson ID.
+const course = JSON.parse(el('content').textContent);
+lang=course.lang;
+labels();
+const site='https://wang-builds.github.io/clickdrill/';
+const web=site+'support-'+lang+'.html';
+const {steps}=course;
+const count=steps.length;
+const all=steps.map((_,i)=>i);
+const coreSteps=steps.map(s=>({ prompt:s.prompt, target:{x:0,y:s.key/3,w:1,h:1/3} }));
+const subset=(indices)=>web+'#retry-'+indices.map(i=>i+1).join('-');
+const pad=n=>String(n).padStart(2,'0');
+const focusOn=node=>node.focus({preventScroll:true});
+const reveal=node=>node.scrollIntoView({block:'nearest'});
+const detail=el('coach');
+let session,original=null,mistakes=[],inTrial=false;
+const button=(label,fn,cls)=>action(label,fn,cls);
+const codeOf=s=>DrillReturns.toCode(DrillReturns.create(course.lessonId,s));
+const copyBtn=(id,text)=>copyText(el(id),text,tx('手动复制','Copy by hand'));
+function hideMessage(){
+ el('message').hidden=true;
+ el('nextTicket').hidden=true;
+ el('explain').textContent='';
+}
+function message(kind,txt){
+ const panel=el('message');
+ panel.className=kind;
+ panel.hidden=false;
+ const done=kind==='good';
+ el('nextTicket').hidden=!done;
+ el('nextTicket').textContent=session.done?tx('看复盘','Review'):tx('下一单 →','Next ticket →');
+ el('explain').textContent=txt;
+ reveal(panel);
+ if(done)focusOn(el('nextTicket'));
+}
+function begin(indices=null,focus=true){
+ inTrial=!!indices;
+ if(!inTrial){
+  original=null;
+  el('useMine').hidden=true;
+ }
+ session=DrillCore.start(coreSteps,inTrial?'retry':'test',indices||all);
+ mistakes=[];
+ el('workbench').hidden=false;
+ el('finishCase').hidden=true;
+ show(focus);
+}
+function show(focus){
+ const s=steps[session.index];
+ hideMessage();
+ el('position').textContent=(inTrial?tx('补练 ','Retry '):'')+pad(session.progress+1)+' / '+pad(session.total);
+ el('issue').textContent=s.name;
+ el('ref').textContent=s.ticket;
+ el('question').textContent=s.prompt;
+ el('briefing').textContent=s.intro;
+ el('records').replaceChildren();
+ el('meter').replaceChildren();
+ el('clue').disabled=false;
+ for(let i=0;i<session.total;i++){
+  el('meter').append(tag('li',i<session.progress?'past':i===session.progress?'current':''));
+ }
+ for(const [at,team,parcel,action] of s.rows){
+  const line=tag('li'),who=tag('span');
+  who.append(tag('b','',parcel),document.createTextNode(team));
+  line.append(tag('time','',at),who,tag('em','',action));
+  el('records').append(line);
+ }
+ const rows=el('choices');
+ rows.replaceChildren();
+ s.answers.forEach(([answer,explanation],i)=>{
+  const btn=button('',()=>{
+   if(btn.disabled||!rows.contains(btn)||session.done)return;
+   const index=session.index;
+   if(!session.attempt(.5,(i+.5)/3)){
+    mistakes.push({index,i});
+    btn.classList.add('mistake');
+    btn.disabled=true;
+    btn.querySelector('b').textContent='×';
+    message('missed',tx('再想想。','Try again. ')+explanation);
+    const other=rows.querySelector('button:not(:disabled)');
+    if(other)focusOn(other);
+    return;
+   }
+   btn.classList.add('right');
+   btn.querySelector('b').textContent='✓';
+   for(const option of rows.children)option.disabled=true;
+   el('clue').disabled=true;
+   message('good',tx('答对了。','That works. ')+explanation);
+  },'choice');
+  btn.dataset.index=i;
+  btn.append(tag('b','',String.fromCharCode(65+i)),tag('span','',answer));
+  rows.append(btn);
+ });
+ if(focus){
+  el('workbench').scrollIntoView({block:'start'});
+  focusOn(el('question'));
+ }
+}
+el('clue').onclick=()=>{
+ if(el('clue').disabled||session.done)return;
+ session.hint();
+ message('clue',tx('提示 · ','Hint · ')+steps[session.index].hint);
+};
+el('nextTicket').onclick=()=>{
+ if(el('nextTicket').hidden)return;
+ session.done?finish():show(true);
+};
+function report(){
+ const notes=session.report(course.title,steps,lang);
+ return notes+'\n'+session.results().map(r=>{
+  const s=steps[r.index];
+  const selected=mistakes.filter(m=>m.index===r.index).map(m=>s.answers[m.i][1]);
+  return [s.ticket+' · '+s.name,...selected,tx('核实后可以这样说：','Suggested reply: ')+s.answers[s.key][0],s.rule].join('\n');
+ }).join('\n\n')+'\n';
+}
+function finish(){
+ if(!session.done)return;
+ hideMessage();
+ if(!inTrial){
+  original={code:codeOf(session),report:report()};
+  el('useMine').hidden=false;
+ }
+ el('workbench').hidden=true;
+ el('finishCase').hidden=false;
+ const rows=session.results(),failed=session.retry();
+ const matched=rows.filter(r=>r.first).length;
+ el('score').textContent=tx('独立答对 ','First try ')+matched+' / '+rows.length;
+ el('roundLabel').textContent=inTrial?tx('本轮补练 · 不改写首轮回条','Follow-up · Original return unchanged'):tx('首轮复盘 · 第一次选对，且没有看提示','First round · Correct on first try without a hint');
+ el('concept').textContent=failed.length?steps[failed[0]].rule:tx('现在到模拟售后台，亲手找出回执，再给客户写一句话。','Now try explaining the answer to a teammate without looking at the choices.');
+ el('notes').replaceChildren();
+ for(const r of rows){
+  const item=tag('li'),step=steps[r.index];
+  const result=r.first?tx('独立答对','First try'):[
+    r.misses?tx('误选 '+r.misses+' 次',r.misses+' missed'):null,
+    r.hinted?tx('看过提示','Hint used'):null
+  ].filter(Boolean).join(' · ');
+  item.append(tag('strong','',step.ticket+'  '+step.name),tag('span',r.first?'ok':'',result),tag('p','',step.rule));
+  el('notes').append(item);
+ }
+ el('again').hidden=!failed.length;
+ el('again').textContent=tx('只重练这 '+failed.length+' 单','Retry '+failed.length+' ticket'+(failed.length===1?'':'s'));
+ el('again').onclick=()=>begin(failed);
+ el('startOver').onclick=()=>{
+  if(original&&!confirm(tx('重新开始会清除首轮回条。要继续吗？','Restart and clear your first-round return?')))return;
+  if (location.hash.startsWith('#retry-')) {
+   el('caseIntro').querySelector('p').textContent=course.summary;
+  }
+  begin();
+ };
+ el('slip').hidden=!original;
+ el('slip').textContent=tx('复制首轮回条码','Copy first return');
+ el('slips').querySelector('p').hidden=inTrial&&!original;
+ el('slip').onclick=()=>{if(original)copyBtn('slip',original.code)};
+ el('localReport').onclick=()=>saveFile('ClickDrill-support-'+lang+'.txt',
+  (inTrial&&original?original.report+'\n':'')+report(),'text/plain;charset=utf-8');
+ el('finishCase').scrollIntoView({block:'start'});
+ focusOn(el('score'));
+}
+el('copyLesson').onclick=()=>copyBtn('copyLesson',web);
+el('assign').onclick=()=>copyBtn('assign',tx(
+ '试着处理这四通客户来电。先别看提示，读完仓库和物流的记录，再选你会怎么答。完成后，愿意的话把「首轮回条码」发给讲师。别附上真实订单。\n',
+ 'Try the four calls without hints. Read the depot and carrier records and choose your reply. When done you can send your first return code to the trainer. Leave out real orders.\n')+web);
+
+const codes=el('codes'),group=el('groupResults');
+const clearResults=()=>{group.hidden=true;group.replaceChildren()};
+codes.oninput=clearResults;
+el('useMine').onclick=()=>{
+ if(!original)return;
+ clearResults();
+ const lines=codes.value.trim().split(/\r?\n/).filter(Boolean);
+ if(!lines.some(x=>x.trim()===original.code))lines.push(original.code);
+ codes.value=lines.join('\n');
+ el('analyse').click();
+};
+el('clearCodes').onclick=()=>{codes.value='';clearResults();codes.focus()};
+el('analyse').onclick=()=>{
+ clearResults();
+ const text=codes.value.trim();
+ group.hidden=false;
+ if(!text||text.length>61000){
+  group.append(tag('p','',!text?tx('先贴入一行回条码。','Paste a return code first.'):tx('内容太长。请只粘贴回条码，最多 200 行。','Too much text. Paste up to 200 codes.')));
+  reveal(group);return;
+ }
+ const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(lines.length>200){
+  group.append(tag('p','',tx('一次最多汇总 200 行。','Up to 200 lines per batch.')));reveal(group);return;
+ }
+ const s=DrillReturns.aggregate(course.lessonId,count,lines.map(line=>DrillReturns.fromCode(line)));
+ const title=tx('计入 '+s.accepted+' 轮',s.accepted+' accepted');
+ const summary=tx('重复 '+s.duplicate+' · 版本不符 '+s.other+' · 无效 '+s.invalid,
+  'Duplicates '+s.duplicate+' · Other versions '+s.other+' · Invalid '+s.invalid);
+ const out=[course.title,title,summary];
+ group.append(tag('h3','',title),tag('p','',summary));
+ if(s.accepted){
+  const list=tag('ul'),need=[];
+  s.steps.forEach((row,i)=>{
+   const s1=steps[i].ticket+' · '+steps[i].name+'  '+tx('独立答对 ','First try ')+row.first+'/'+s.accepted;
+   const s2=row.needsHelp?steps[i].rule:'';
+   if(row.needsHelp)need.push(i);
+   out.push(s1+'  '+s2);
+   const item=tag('li','',s1+'  '+s2);
+   list.append(item);
+  });
+  group.append(list);
+  const actions=tag('div','row');
+  if(need.length){
+   const link=subset(need);
+   out.push('',tx('补练链接，仅含题号','Practice link, ticket numbers only'),link);
+   const retry=button(tx('复制补练链接','Copy retry link'),()=>copyText(retry,link,tx('手动复制','Copy manually')),'primary');
+   retry.id='copyRetry';
+   actions.append(retry);
+   group.append(tag('p','',tx('有误选或提示就纳入补练。链接只带题号，不含回条。补练不发新回条。','Any miss or hint puts a ticket on the follow-up list. The link includes only ticket numbers. A follow-up never issues a new return.')));
+  }else group.append(tag('p','',tx('这批无需补练。让学员说说回执变化时如何改口。','No retries needed. Ask the team to explain how a new scan could change a reply.')));
+  const save=button(tx('保存带练小结','Save team summary'),()=>saveFile('ClickDrill-team-'+lang+'.txt',out.join('\n')+'\n','text/plain;charset=utf-8'),'quiet');
+  save.id='teamSummary';
+  actions.append(save);
+  group.append(actions);
+ }
+ reveal(group);
+};
+const contactAddress='a3152557994@gmail.com';
+el('contactAddress').textContent=contactAddress;
+const notes={
+ pilot:[tx('培训试做','Training pilot'),tx('想教会谁完成什么任务？\n大家最容易在哪一步出错？\n需要手机、电脑还是离线交付？','Who needs to learn which task?\nWhich step trips them up?\nPhone, desktop or offline delivery?')],
+ job:[tx('岗位沟通','Role enquiry'),tx('岗位和工作地点\n要负责的系统或用户\n职位链接或主要职责','Role and location\nProduct or team\nJob link or main duties')],
+ feedback:[tx('试用反馈','Practice feedback'),tx('我试到的工单编号\n让我犹豫的地方\n希望改进的地方','Ticket I tried\nWhere I hesitated\nWhat would make this more useful')]
+};
+function chooseReason(reason){
+ const [subject,body]=notes[reason];
+ for(const b of el('reasons').children)b.setAttribute('aria-pressed',String(b.dataset.kind===reason));
+ el('requestText').textContent=body;
+ const title=tx('点练 · 售后工单 · ','ClickDrill · Support · ')+subject;
+ el('compose').href='mailto:'+contactAddress+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+ el('copyBrief').onclick=()=>copyBtn('copyBrief',[contactAddress,title,body].join('\n'));
+}
+for(const b of el('reasons').children)b.onclick=()=>chooseReason(b.dataset.kind);
+chooseReason('pilot');
+function expand(which){
+ const node=el(which);
+ node.open=true;
+ node.scrollIntoView({block:'start'});
+ focusOn(node.querySelector('summary'));
+}
+el('feedback').onclick=e=>{e.preventDefault();chooseReason('feedback');expand('workWith')};
+el('toCoach').onclick=e=>{e.preventDefault();expand('coach')};
+el('toWork').onclick=e=>{e.preventDefault();chooseReason('pilot');expand('workWith')};
+if(location.protocol==='file:')el('kit').hidden=true;
+const retryHash=/^#retry-([1-4](?:-[1-4]){0,3})$/.exec(location.hash);
+const requested=retryHash?new Set(retryHash[1].split('-').map(n=>Number(n)-1)):null;
+begin(requested?all.filter(i=>requested.has(i)):null,false);
+if(requested){
+ el('caseIntro').querySelector('p').textContent=tx(
+  '只重练讲师选出的工单。补练会显示本轮复盘，不生成首轮回条。',
+  'Practice the selected tickets. You get a local review without a new first-round return.');
+ el('copyLesson').textContent=tx('复制完整练习链接','Copy full exercise');
+}
+if(location.hash==='#coach')expand('coach');
+if(['#workWith','#job','#feedback'].includes(location.hash)){
+ chooseReason(location.hash==='#job'?'job':location.hash==='#feedback'?'feedback':'pilot');
+ expand('workWith');
+}
+</script>
+</body></html>

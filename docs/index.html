@@ -309,7 +309,13 @@ body.busy{cursor:progress}
 }
 @media(max-width:355px){.heroActions button{padding-inline:7px;font-size:12px}}
 </style>
-</head>
+<style>
+.hero{position:relative}
+.caseLink{position:absolute;bottom:2px;left:0;font-weight:630;font-size:14px}
+.hero{padding-bottom:35px;margin-bottom:14px}
+html:lang(zh) .caseLink a[lang=en],html:lang(en) .caseLink a[lang=zh-CN]{display:none}
+@media(max-width:900px){.caseLink{position:static;margin-top:-8px}.hero{padding-bottom:14px;margin-bottom:0}}
+</style></head>
 <body class="app">
 <header class="wrap bar">
  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#125e4a"/><circle cx="15" cy="15" r="8" fill="#ff986c"/><path d="M14 13l17 7-7 3 5 6-3 2-5-6-3 6z" fill="white" stroke="#125e4a" stroke-width="1.1" stroke-linejoin="round"/></svg>ClickDrill <small>点练</small></div>
@@ -321,7 +327,7 @@ body.busy{cursor:progress}
   <div><h1 data-zh="把截图变成上手练习" data-en="Turn screenshots into practice."></h1>
    <p data-zh="框出正确位置，发给同事一个离线网页。练完就能看哪里点错了。" data-en="Mark what to click. Send one offline file. See where learners went wrong."></p>
   </div>
-  <div class="heroActions row">
+  <div class="caseLink"><a href="https://wang-builds.github.io/clickdrill/support-zh.html" lang="zh-CN" target="_blank" rel="noreferrer noopener">接四通模拟售后来电 ↗</a><a href="https://wang-builds.github.io/clickdrill/support-en.html" lang="en" target="_blank" rel="noreferrer noopener">Try a customer support call ↗</a></div><div class="heroActions row">
    <button type="button" id="create" class="primary"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/></svg><span data-zh="用我的截图制作" data-en="Create a drill"></span></button>
    <button id="load" class="quiet" data-zh="打开项目" data-en="Open project"></button>
    <button id="join" class="quiet" data-zh="参加练习" data-en="Join"></button>

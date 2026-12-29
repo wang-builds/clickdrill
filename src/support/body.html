@@ -1,0 +1,86 @@
+<section id="caseIntro">
+ <div>
+  <h1>@@TITLE@@</h1>
+  <p>@@SUMMARY@@</p>
+ </div>
+ <button type="button" id="copyLesson" class="quiet" data-zh="复制练习链接" data-en="Copy practice link"></button>
+</section>
+<section id="workbench" aria-live="off">
+ <div class="caseMeter">
+  <div><span id="position"></span> <strong id="issue"></strong></div>
+  <ol id="meter" aria-hidden="true"></ol>
+  <button id="clue" class="quiet" data-zh="看提示" data-en="Hint"></button>
+ </div>
+ <div id="screen">
+  <section class="receipt">
+   <div class="ticketBar"><span><i></i><span data-zh="客户来电" data-en="Incoming call"></span></span><span id="ref"></span></div>
+   <h2 tabindex="-1" id="question"></h2>
+   <p id="briefing"></p>
+   <div class="slit" aria-hidden="true"></div>
+   <ol id="records"></ol>
+  </section>
+  <section id="response">
+   <h2 id="choose" data-zh="你会怎么回答？" data-en="What would you say?"></h2>
+   <div id="choices" role="group" aria-labelledby="choose"></div>
+  </section>
+ </div>
+ <section id="message" hidden>
+  <p role="status" id="explain" tabindex="-1"></p>
+  <button id="nextTicket" class="primary" hidden></button>
+ </section>
+</section>
+<section id="finishCase" hidden>
+ <div id="outcome">
+  <p id="roundLabel"></p>
+  <h2 id="score" tabindex="-1"></h2>
+  <p id="concept"></p>
+  <div class="row"><button class="primary" id="again"></button><button id="startOver" class="quiet" data-zh="重新练四单" data-en="Start over"></button></div>
+ </div>
+ <div id="reviewBox"><h3 data-zh="逐单复盘" data-en="Review the calls"></h3><ol id="notes"></ol></div>
+ <div class="row" id="slips">
+  <p data-zh="回条只记录本轮随机编号、版本、误选次数和提示使用情况。是否交给讲师，由你决定。" data-en="A return contains random attempt and version IDs, misses and hints. You choose whether to share it with your trainer."></p>
+  <button id="slip" class="quiet"></button>
+  <button id="localReport" class="quiet" data-zh="保存复盘" data-en="Save report"></button>
+ </div>
+</section>
+<div id="bridge">
+ <span data-zh="下一步" data-en="Field exercise"></span>
+ <a id="deskLink" target="_blank" rel="noopener noreferrer" href="https://wang-builds.github.io/portfolio/work/#support/T-83" data-zh="去模拟售后台查这笔拆包单 ↗" data-en="Check T-83 at the demo desk (Chinese) ↗"></a>
+ <span class="fine" data-zh="虚构订单 · 无真实交易 · 练习记录仅在本页" data-en="Fictional orders · No live transactions · Local results"></span>
+</div>
+<details id="coach">
+ <summary><span data-zh="带新人练这四单" data-en="Run a team session"></span><span data-zh="发练习、收回条、单独补练" data-en="Assign, review & retry"></span></summary>
+ <div class="tray">
+  <div>
+   <h3 data-zh="先让新人自己回一次" data-en="Let the learner answer first"></h3>
+   <p data-zh="把练习链接发给同事。第一轮不提示，请对方说清每件包裹的去向，再自愿交回一行回条码。" data-en="Share the exercise. Ask for a first pass without hints. Have each learner explain what happened to each parcel. A return code is optional."></p>
+   <div class="row"><button class="primary" id="assign" data-zh="复制带练说明" data-en="Copy assignment"></button><a class="btn quiet" id="kit" href="./support-kit-@@LANG@@.zip" download data-zh="讲师包 ZIP ↓" data-en="Trainer kit ZIP ↓"></a></div>
+   <p class="fine" data-zh="包内含本页、讲师说明、可修改任务和标注的截图项目、点练编辑器。截图版保留点选与复盘，逐项答疑仅在本页提供。" data-en="The kit includes this page, teaching notes, a screenshot project with editable prompts and targets, and the editor. Per-answer feedback is specific to this page."></p>
+  </div>
+  <div id="collectBox">
+   <label for="codes" data-zh="汇总首轮回条" data-en="Review first rounds"></label>
+   <p data-zh="每行一个 CD1 回条码，最多 200 行。只统计本练习同语言、同版本的轮次，不统计人数。" data-en="One CD1 code per line, up to 200. Counts attempts for this exact language and version, not people."></p>
+   <textarea rows="3" spellcheck="false" id="codes" autocomplete="off" autocapitalize="off" placeholder="CD1/…"></textarea>
+   <div class="row"><button id="analyse" class="primary" data-zh="查看复盘" data-en="Review"></button><button id="useMine" class="quiet" hidden data-zh="加上我这轮" data-en="Add my attempt"></button><button id="clearCodes" data-zh="清空" data-en="Clear"></button></div>
+   <p class="fine" data-zh="关闭或刷新前请保存。回条可以改写，只适合教学讨论。" data-en="Save before closing. Returns are editable and intended for practice."></p>
+  </div>
+  <div id="groupResults" hidden></div>
+ </div>
+</details>
+<details id="workWith">
+ <summary><span data-zh="找贺洋做一段培训" data-en="Work with Yang He"></span><span data-zh="试做与岗位联系" data-en="Pilot or job enquiry"></span></summary>
+ <div class="tray">
+  <div>
+   <h3 data-zh="把团队常答错的一句话发给我" data-en="Start with a reply your team gets wrong"></h3>
+   <p data-zh="可以先用一条虚构工单，做一份能在手机练的网页，配讲师说明和一次复测。开工前先约定交付、费用和时间。我也在看软件实施、用户培训与技术支持岗位。" data-en="A paid pilot can start with one fictional ticket, a practice page, trainer notes and a repeat check. We agree on scope, price and timing first. I also welcome software implementation, training and support roles."></p>
+   <p><a href="https://wang-builds.github.io/portfolio/#hire" target="_blank" rel="noopener noreferrer" data-zh="看我的实施和技术支持案例 ↗" data-en="See my implementation and support work ↗"></a></p>
+  </div>
+  <div id="contactCase">
+   <div class="row" id="reasons"><button data-kind="pilot" data-zh="培训试做" data-en="Pilot"></button><button data-kind="job" data-zh="岗位" data-en="Job"></button><button data-kind="feedback" data-zh="试用反馈" data-en="Feedback"></button></div>
+   <p id="requestText"></p>
+   <div class="row"><a class="btn primary" id="compose" data-zh="打开邮件草稿" data-en="Open email draft"></a><button id="copyBrief" class="quiet" data-zh="复制联系说明" data-en="Copy brief"></button></div>
+   <p class="fine"><span id="contactAddress"></span><br><span data-zh="由你确认后发送。请不要发姓名、原始订单或客户资料。草稿不会带上任何成绩或回条。" data-en="You send it yourself. Leave out names, real orders and client data. No scores or returns are included."></span></p>
+  </div>
+ </div>
+</details>
+<footer id="links"><a href="https://wang-builds.github.io/clickdrill/#@@LANG@@" data-zh="用点练制作截图练习" data-en="Make a screenshot drill" target="_blank" rel="noreferrer noopener"></a><a id="feedback" href="#workWith" data-zh="反馈一道题" data-en="Send feedback"></a><a href="https://github.com/wang-builds/clickdrill" rel="noreferrer noopener" target="_blank">GitHub</a></footer>

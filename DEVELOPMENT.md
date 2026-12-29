@@ -15,6 +15,24 @@ Open `docs/index.html` directly in a browser. `docs/coffee-zh.html` and `docs/co
 
 ## Check behavior
 
+### Support calls
+
+The two `docs/support-*.html` exercises reuse the first-attempt and return logic. Their custom response explanations run in the browser. Each trainer ZIP includes a matching screenshot project and the original 1.0 editor. A link on the web home page points to the case. The released 1.0 ZIP stays unchanged. The instructor and participant can use the same file. Never use these exercises for identity checks or exams.
+
+To update a case, edit `src/support/zh.json` or `en.json`, change the 24-digit hexadecimal lesson ID when the task changes, and check the answer order in `tests/support.cjs`. Regenerate the screens with Playwright and Chromium. Inspect the resulting images, then run both engines with Node.js and the system unzip utility.
+
+```sh
+python3 -IB build.py --support-screens
+node example/support-capture.cjs
+python3 -IB build.py
+node tests/support.cjs
+node tests/support.cjs --remote
+```
+
+The ordinary build uses checked-in screens. The test verifies clipboard fallback, hints, duplicate submissions, other versions, follow-up links, the instructor summary and the offline 1.0 editor with a newly exported lesson. Contact links are inspected without sending mail.
+
+### Core and editor
+
 With Node.js 18 or later, the following tests use no third-party packages.
 
 ```sh
